@@ -28,7 +28,7 @@ function AtmosphereController() {
         {/* Volumetric Warm God Rays */}
         <spotLight position={[5, 15, 5]} angle={0.3} penumbra={1} intensity={5} color="#ffb74d" castShadow />
         <Environment preset="sunset" />
-        <Sparkles count={200} scale={20} size={2} speed={0.2} opacity={0.3} color="#ffb74d" />
+        <Sparkles count={120} scale={20} size={2} speed={0.2} opacity={0.3} color="#ffb74d" />
       </>
     );
   }
@@ -50,7 +50,7 @@ function AtmosphereController() {
     <>
       <color attach="background" args={["#000000"]} />
       <ambientLight intensity={0.2} />
-      <Sparkles count={500} scale={30} size={1} speed={0.5} opacity={0.5} color="#ffffff" />
+      <Sparkles count={220} scale={30} size={1} speed={0.5} opacity={0.5} color="#ffffff" />
     </>
   );
 }
@@ -61,7 +61,7 @@ export default function GlobalCanvas() {
       <Canvas
         camera={{ position: [0, 0, 5], fov: 75 }}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
       >
         <AtmosphereController />
         <Preload all />

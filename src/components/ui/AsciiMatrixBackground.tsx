@@ -51,9 +51,24 @@ export default function AsciiMatrixBackground({
     }
 
     let time = 0;
+    let lastFrameTime = 0;
+    let isVisible = true;
+    const FRAME_INTERVAL = 42; // ~24 FPS
 
-    const render = () => {
-      time += 0.03;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
+    const render = (now = 0) => {
+      animationFrameId = requestAnimationFrame(render);
+      if (!isVisible || now - lastFrameTime < FRAME_INTERVAL) return;
+      lastFrameTime = now;
+
+      time += 0.045;
       ctx.clearRect(0, 0, width, height);
 
       ctx.font = `${fontSize}px monospace`;
@@ -91,14 +106,13 @@ export default function AsciiMatrixBackground({
           }
         }
       }
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
     };

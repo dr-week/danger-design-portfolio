@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import InstagramConnectCard from "@/components/ui/InstagramConnectCard";
 
 const BUDGET_OPTIONS = [
   "Under ₹50,000",
@@ -19,11 +20,11 @@ export default function ContactSection() {
     setStatus("sending");
     const form = new FormData(e.currentTarget);
     const payload = {
-      name: form.get("name"),
-      email: form.get("email"),
-      phone: form.get("phone"),
+      name: String(form.get("name") || ""),
+      email: String(form.get("email") || ""),
+      phone: String(form.get("phone") || ""),
       budget: selectedBudget,
-      message: form.get("message"),
+      message: String(form.get("message") || ""),
     };
 
     try {
@@ -32,10 +33,20 @@ export default function ContactSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      setStatus(res.ok ? "sent" : "error");
+      if (res.ok) {
+        setStatus("sent");
+        return;
+      }
     } catch {
-      setStatus("error");
+      // Static export fallback
     }
+
+    const subject = encodeURIComponent(`[Portfolio Inquiry] ${payload.name} (${payload.budget})`);
+    const body = encodeURIComponent(
+      `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nBudget: ${payload.budget}\n\n${payload.message}`
+    );
+    window.location.href = `mailto:dishant.inbox@gmail.com?subject=${subject}&body=${body}`;
+    setStatus("sent");
   }
 
   return (
@@ -58,6 +69,8 @@ export default function ContactSection() {
             * Direct response within 24 hours. Serving Indian & international clients.
           </p>
         </div>
+
+        <InstagramConnectCard />
 
         {status === "sent" ? (
           <div className="bg-surface border border-amber-400 p-6 space-y-2 rounded-md">

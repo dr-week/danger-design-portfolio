@@ -229,7 +229,10 @@ export default function Hero3D() {
 
         {/* RIGHT COLUMN: SLEEK HIGH-TECH CODE & ARCHITECTURE TERMINAL CARD */}
         <div className="lg:col-span-6 flex justify-center items-center relative">
-          <div className="absolute inset-0 bg-amber-500/10 blur-3xl rounded-full scale-90 pointer-events-none" />
+          <div
+            className="absolute inset-0 rounded-full scale-110 pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(245,158,11,0.16) 0%, rgba(245,158,11,0) 70%)" }}
+          />
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
