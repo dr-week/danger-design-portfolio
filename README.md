@@ -14,7 +14,7 @@
 - **Motion & Kinematics:** Framer Motion 12, Lenis Scroll
 - **3D & WebGL:** Three.js 0.174, `@react-three/fiber` 9, `@react-three/drei` 10, GPGPU Particle Engine
 - **Audio Engine:** Zero-dependency Web Audio API SFX engine (`src/utils/audio.ts`)
-- **Serverless Dispatch:** Resend SDK 6.18 (`api/contact/route.ts`)
+- **Static Export & Hosting:** Next.js `output: 'export'` (`out/`) deployed to GitHub Pages via GitHub Actions
 
 ---
 
@@ -80,16 +80,14 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 
 ### Option A: Deploy to GitHub Pages (Automated Workflow)
 
-1. Push your repository to GitHub:
+1. Push your repository to `main`:
    ```bash
    git add .
-   git commit -m "feat: complete cinematic portfolio architecture"
+   git commit -m "fix: configure static export for GitHub Pages"
    git push origin main
    ```
-2. Enable GitHub Pages in your repository settings:
-   - Go to **Settings > Pages**.
-   - Under **Build and deployment**, select **GitHub Actions** as the source.
-3. The `.github/workflows/deploy.yml` workflow will automatically build and deploy the Next.js static bundle to GitHub Pages.
+2. In your GitHub repository, go to **Settings > Pages** and set **Source** to **GitHub Actions**.
+3. The `.github/workflows/deploy.yml` workflow builds the static export (`next build` with `output: 'export'` and `basePath: '/danger-design-portfolio'`) and deploys `./out` to [https://dr-week.github.io/danger-design-portfolio/](https://dr-week.github.io/danger-design-portfolio/).
 
 ### Option B: Deploy to Vercel (Recommended for Next.js App Router)
 
