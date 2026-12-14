@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **refactor(cv):** Split `cv/page.tsx` (694 LOC) into `cvData.ts` (31 LOC), `CvHeader.tsx` (70 LOC), `CvSkills.tsx` (59 LOC), `CvExperience.tsx` (30 LOC), and `cv/page.tsx` (47 LOC).
 - **refactor(contact):** Split `ContactSection.tsx` (167 LOC) into `ContactSection.tsx` (94 LOC) + `ContactFields.tsx` (95 LOC).
 - **refactor(nav):** Split `Navbar.tsx` (180 LOC) into `Navbar.tsx` (110 LOC) + `MobileMenu.tsx` (65 LOC).
 - **feat(responsive):** Added `src/styles/fluid.css` (27 LOC) with CSS `clamp()` formulas (`--fluid-h1`, `--fluid-h2`, `--fluid-body`, `--fluid-pad-x`, `--fluid-pad-y`) imported in `globals.css` for smooth scaling from 320px mobile to 1440px+ desktop.
