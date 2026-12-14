@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **refactor(contact):** Split `ContactSection.tsx` (167 LOC) into `ContactSection.tsx` (94 LOC) + `ContactFields.tsx` (95 LOC).
 - **refactor(nav):** Split `Navbar.tsx` (180 LOC) into `Navbar.tsx` (110 LOC) + `MobileMenu.tsx` (65 LOC).
 - **feat(responsive):** Added `src/styles/fluid.css` (27 LOC) with CSS `clamp()` formulas (`--fluid-h1`, `--fluid-h2`, `--fluid-body`, `--fluid-pad-x`, `--fluid-pad-y`) imported in `globals.css` for smooth scaling from 320px mobile to 1440px+ desktop.
 - **feat(work):** Converted `WorkSection.tsx` (109 LOC) to a Tinder-style swipeable full-image (`object-contain`) card stack with touch drag/swipe and `44×44px` arrows.
