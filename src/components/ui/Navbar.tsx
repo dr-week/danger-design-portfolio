@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import MobileMenu from "./MobileMenu";
 import Link from "next/link";
 import { Volume2, VolumeX, Menu, X, Terminal } from "lucide-react";
 import { toggleSFX, isSFXEnabled, playClickSound } from "@/utils/audio";
@@ -103,78 +104,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Dropdown */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-surface border-b border-border px-6 py-6 font-mono text-xs uppercase tracking-widest space-y-4"
-          >
-            <a 
-              href="#work" 
-              onClick={() => {
-                playClickSound();
-                setMobileMenuOpen(false);
-              }}
-              className="block text-text-primary hover:text-amber-400 font-bold"
-            >
-              // WORK ARCHIVE
-            </a>
-            <a 
-              href="#dev" 
-              onClick={() => {
-                playClickSound();
-                setMobileMenuOpen(false);
-              }}
-              className="block text-text-primary hover:text-amber-400 font-bold"
-            >
-              // DEV ENGINE
-            </a>
-            <Link 
-              href="/news" 
-              onClick={() => {
-                playClickSound();
-                setMobileMenuOpen(false);
-              }}
-              className="block text-text-primary hover:text-amber-400 font-bold"
-            >
-              // JOURNAL
-            </Link>
-            <Link 
-              href="/cv" 
-              onClick={() => {
-                playClickSound();
-                setMobileMenuOpen(false);
-              }}
-              className="block text-amber-400 font-bold hover:text-white"
-            >
-              // CV RESUME
-            </Link>
-            <Link 
-              href="/lab" 
-              onClick={() => {
-                playClickSound();
-                setMobileMenuOpen(false);
-              }}
-              className="block text-text-primary hover:text-amber-400 font-bold"
-            >
-              // WEBGL LAB
-            </Link>
-            <a 
-              href="#contact" 
-              onClick={() => {
-                playClickSound();
-                setMobileMenuOpen(false);
-              }}
-              className="block text-text-primary hover:text-amber-400 font-bold"
-            >
-              // CONTACT
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileMenu open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
     </motion.header>
   );
 }
