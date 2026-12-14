@@ -33,7 +33,7 @@ export default function Navbar() {
           className="font-black text-lg tracking-tighter text-text-primary hover:text-accent transition-colors uppercase flex items-center gap-2.5"
         >
           <img
-            src="/logo.png"
+            src="/danger-design-portfolio/logo.png"
             alt="Danger Labs Logo"
             width={28}
             height={28}

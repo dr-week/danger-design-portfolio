@@ -1,6 +1,7 @@
 "use client";
 
 import { Phone, MessageCircle, ArrowUpRight } from "lucide-react";
+import { withBasePath } from "@/utils/path";
 
 const INSTAGRAM_URL = "https://www.instagram.com/danger.labs/";
 const PHONE_DISPLAY = "7559121720";
@@ -13,7 +14,7 @@ export default function InstagramConnectCard() {
       {/* QR Code Block */}
       <div className="md:col-span-4 flex flex-col items-center justify-center bg-white p-3 rounded-md w-fit mx-auto md:mx-0">
         <img
-          src="/qr-danger-labs.svg"
+          src={withBasePath("/qr-danger-labs.svg")}
           alt="Scan to follow @danger.labs on Instagram"
           width={144}
           height={144}

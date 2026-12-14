@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **fix,perf(hero,nav):** Tightened `Hero3D.tsx` (68 LOC) for mobile with Danger Labs logo and 1-line summary; wrapped `logo.png` (`Navbar.tsx`) and `qr-danger-labs.svg` (`InstagramConnectCard.tsx`, 81 LOC) with `basePath`.
 - **refactor(work):** Replaced 14 `SYSTEM_XX` boxes in `WorkSection.tsx` (87 LOC) with a clean, mobile-first 4-card **Featured Projects** showcase.
 - **feat(hero):** Enabled muted YouTube Shorts autoplay (`autoplay=1&mute=1`) and 12s auto-scroll carousel in `PhoneMockup.tsx` (115 LOC).
 - **refactor,feat(portfolio):** Split `portfolio.ts` (262 LOC) into `portfolioTypes.ts` (19 LOC), `projectsPart1.ts` (125 LOC), `projectsPart2.ts` (123 LOC), and `portfolio.ts` (6 LOC); added `src/utils/path.ts` (`withBasePath`, 8 LOC) and compressed Drive portfolio assets (`public/portfolio/work-01..04.webp`, < 150KB each).
