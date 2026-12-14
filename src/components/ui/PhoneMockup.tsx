@@ -1,27 +1,31 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { REEL_VIDEOS } from "@/config/videoData";
 import "./phone-mockup.css";
 
+const AUTO_SCROLL_MS = 12000;
+
 export default function PhoneMockup() {
   const [index, setIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const chassisRef = useRef<HTMLDivElement>(null);
 
   const current = REEL_VIDEOS[index];
 
-  const goPrev = () => {
-    setIsPlaying(false);
+  const goPrev = useCallback(() => {
     setIndex((prev) => (prev - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length);
-  };
+  }, []);
 
-  const goNext = () => {
-    setIsPlaying(false);
+  const goNext = useCallback(() => {
     setIndex((prev) => (prev + 1) % REEL_VIDEOS.length);
-  };
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(goNext, AUTO_SCROLL_MS);
+    return () => clearInterval(timer);
+  }, [index, goNext]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -81,44 +85,23 @@ export default function PhoneMockup() {
             <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-20 border border-zinc-800" />
             <div className="iphone-glare" />
 
-            {isPlaying ? (
-              <iframe
-                src={`https://www.youtube.com/embed/${current.id}?autoplay=1&mute=0&playsinline=1&loop=1&playlist=${current.id}&rel=0&modestbranding=1`}
-                title={current.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setIsPlaying(true)}
-                aria-label={`Play ${current.title}`}
-                className="group relative w-full h-full flex items-center justify-center text-left"
-              >
-                <img
-                  src={`https://i.ytimg.com/vi/${current.id}/hqdefault.jpg`}
-                  alt={current.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-14 h-14 rounded-full bg-amber-500/90 group-hover:bg-amber-400 text-black flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
-                    <Play className="w-6 h-6 fill-current ml-0.5" />
-                  </span>
-                </div>
-                <div className="absolute bottom-4 left-3 right-3 z-10">
-                  <span className="font-mono text-[10px] text-amber-400 uppercase tracking-widest">
-                    {current.category}
-                  </span>
-                  <p className="text-xs font-bold text-white line-clamp-2 mt-0.5">
-                    {current.title}
-                  </p>
-                </div>
-              </button>
-            )}
+            <iframe
+              key={current.id}
+              src={`https://www.youtube.com/embed/${current.id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${current.id}&rel=0&modestbranding=1`}
+              title={current.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="w-full h-full border-0"
+            />
+
+            <div className="absolute bottom-3 left-3 right-3 z-20 pointer-events-none bg-black/60 backdrop-blur-sm rounded-md px-2.5 py-1.5">
+              <span className="font-mono text-[10px] text-amber-400 uppercase tracking-widest">
+                {current.category} · {index + 1}/{REEL_VIDEOS.length}
+              </span>
+              <p className="text-xs font-bold text-white truncate">
+                {current.title}
+              </p>
+            </div>
           </div>
         </div>
       </div>
