@@ -30,10 +30,16 @@ export default function Navbar() {
           href="/" 
           onClick={playClickSound}
           data-cursor-hover
-          className="font-black text-lg tracking-tighter text-text-primary hover:text-accent transition-colors uppercase flex items-center gap-2"
+          className="font-black text-lg tracking-tighter text-text-primary hover:text-accent transition-colors uppercase flex items-center gap-2.5"
         >
-          <Terminal className="w-5 h-5 text-accent" />
-          <span>DANGER<span className="text-text-secondary">.DESIGN</span></span>
+          <img
+            src="/logo.png"
+            alt="Danger Labs Logo"
+            width={28}
+            height={28}
+            className="w-7 h-7 object-contain"
+          />
+          <span>DANGER<span className="text-text-secondary">.LABS</span></span>
         </Link>
 
         {/* Desktop Navigation Links */}
