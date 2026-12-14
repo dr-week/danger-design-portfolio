@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **feat(hero,services):** Restored lightweight 3D YouTube `PhoneMockup.tsx` (112 LOC, `44x44px` side buttons + touch swipe + YouTube facade), consolidated services into 3 pillars (`ServicesPillars.tsx`, 75 LOC), and refactored `Hero3D.tsx` (73 LOC) for Android mobile.
 - **docs:** Initialized `/docs` (`CONTEXT.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `DECISIONS.md`) for 150-LOC modular SDLC.
 - **feat:** Added transparent `public/logo.png` to `Navbar.tsx` and extracted CV/socials into `src/config/profile.ts` and `src/config/socials.ts`.
 

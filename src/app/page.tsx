@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Hero3D from "@/components/sections/Hero3D";
 import WorkSection from "@/components/WorkSection";
-import DevRange from "@/components/sections/DevRange";
+import ServicesPillars from "@/components/sections/ServicesPillars";
 import ContactSection from "@/components/sections/ContactSection";
 import KineticSkewWrapper from "@/components/ui/KineticSkewWrapper";
 import { useAppStore } from "@/store/useAppStore";
@@ -26,9 +26,9 @@ export default function Home() {
         <WorkSection />
       </KineticSkewWrapper>
 
-      {/* ACT IV: THE ENGINE ROOM (SYSTEMS & RUST ENGINE) */}
+      {/* ACT III: 3 CORE SERVICE PILLARS */}
       <KineticSkewWrapper>
-        <DevRange />
+        <ServicesPillars />
       </KineticSkewWrapper>
 
       {/* ACT V: DIRECT SERVERLESS DISPATCH */}
