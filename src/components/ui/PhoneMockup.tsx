@@ -1,18 +1,29 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronUp, ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { REEL_VIDEOS } from "@/config/videoData";
 import "./phone-mockup.css";
 
-const AUTO_SCROLL_MS = 12000;
+const AUTO_SCROLL_MS = 5000;
 
 export default function PhoneMockup() {
   const [index, setIndex] = useState(0);
-  const touchStartX = useRef<number | null>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const touchStartY = useRef<number | null>(null);
   const chassisRef = useRef<HTMLDivElement>(null);
 
   const current = REEL_VIDEOS[index];
+
+  const postYT = useCallback((func: string, args: unknown[] = []) => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args }),
+      "*"
+    );
+  }, []);
 
   const goPrev = useCallback(() => {
     setIndex((prev) => (prev - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length);
@@ -23,21 +34,52 @@ export default function PhoneMockup() {
   }, []);
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+        if (!entry.isIntersecting) postYT("pauseVideo");
+        else postYT("playVideo");
+      },
+      { threshold: 0.35 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [postYT]);
+
+  useEffect(() => {
+    if (!isVisible) return;
     const timer = setInterval(goNext, AUTO_SCROLL_MS);
     return () => clearInterval(timer);
-  }, [index, goNext]);
+  }, [index, isVisible, goNext]);
+
+  const toggleMute = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (nextMuted) {
+      postYT("mute");
+    } else {
+      postYT("unMute");
+      postYT("setVolume", [0]);
+      let vol = 0;
+      const fade = setInterval(() => {
+        vol += 20;
+        postYT("setVolume", [Math.min(vol, 100)]);
+        if (vol >= 100) clearInterval(fade);
+      }, 60);
+    }
+  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) {
-      diff > 0 ? goNext() : goPrev();
-    }
-    touchStartX.current = null;
+    if (touchStartY.current === null) return;
+    const diff = touchStartY.current - e.changedTouches[0].clientY;
+    if (Math.abs(diff) > 40) diff > 0 ? goNext() : goPrev();
+    touchStartY.current = null;
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -56,27 +98,9 @@ export default function PhoneMockup() {
   };
 
   return (
-    <div className="relative flex items-center justify-center gap-3 md:gap-5 select-none">
-      <button
-        type="button"
-        onClick={goPrev}
-        aria-label="Previous video"
-        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-border hover:border-amber-400 text-zinc-200 hover:text-amber-400 transition-colors z-20"
-      >
-        <ChevronLeft className="w-5 h-5" />
-      </button>
-
-      <div
-        className="iphone-stage"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
-        <div
-          ref={chassisRef}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          className="iphone-chassis"
-        >
+    <div ref={containerRef} className="relative flex items-center justify-center gap-4 select-none">
+      <div className="iphone-stage" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+        <div ref={chassisRef} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} className="iphone-chassis">
           <span className="iphone-btn-power" aria-hidden="true" />
           <span className="iphone-btn-vol-up" aria-hidden="true" />
           <span className="iphone-btn-vol-down" aria-hidden="true" />
@@ -85,35 +109,39 @@ export default function PhoneMockup() {
             <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-20 border border-zinc-800" />
             <div className="iphone-glare" />
 
-            <iframe
-              key={current.id}
-              src={`https://www.youtube.com/embed/${current.id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${current.id}&rel=0&modestbranding=1`}
-              title={current.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full border-0"
-            />
+            {isVisible && (
+              <iframe
+                ref={iframeRef}
+                key={current.id}
+                src={`https://www.youtube.com/embed/${current.id}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&enablejsapi=1&playsinline=1&loop=1&playlist=${current.id}&rel=0&modestbranding=1`}
+                title={current.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                className="w-full h-full border-0 pointer-events-none"
+              />
+            )}
 
-            <div className="absolute bottom-3 left-3 right-3 z-20 pointer-events-none bg-black/60 backdrop-blur-sm rounded-md px-2.5 py-1.5">
+            <div className="absolute bottom-3 left-3 right-3 z-20 pointer-events-none bg-black/65 backdrop-blur-sm rounded-md px-2.5 py-1.5">
               <span className="font-mono text-[10px] text-amber-400 uppercase tracking-widest">
                 {current.category} · {index + 1}/{REEL_VIDEOS.length}
               </span>
-              <p className="text-xs font-bold text-white truncate">
-                {current.title}
-              </p>
+              <p className="text-xs font-bold text-white truncate">{current.title}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={goNext}
-        aria-label="Next video"
-        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-border hover:border-amber-400 text-zinc-200 hover:text-amber-400 transition-colors z-20"
-      >
-        <ChevronRight className="w-5 h-5" />
-      </button>
+      {/* Artistic Side Controls: Swipe Up, Mute/Unmute, Swipe Down */}
+      <div className="flex flex-col items-center gap-3 z-20">
+        <button type="button" onClick={goPrev} aria-label="Swipe up (previous reel)" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-border hover:border-amber-400 text-zinc-200 hover:text-amber-400 transition-colors">
+          <ChevronUp className="w-5 h-5" />
+        </button>
+        <button type="button" onClick={toggleMute} aria-label={isMuted ? "Unmute video" : "Mute video"} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-amber-500/50 hover:border-amber-400 text-amber-400 transition-colors">
+          {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+        </button>
+        <button type="button" onClick={goNext} aria-label="Swipe down (next reel)" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-border hover:border-amber-400 text-zinc-200 hover:text-amber-400 transition-colors">
+          <ChevronDown className="w-5 h-5" />
+        </button>
+      </div>
     </div>
   );
 }
