@@ -1,0 +1,10 @@
+# Changelog
+
+## 2026-12-14
+- **docs:** Initialized `/docs` (`CONTEXT.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `DECISIONS.md`) for 150-LOC modular SDLC.
+- **feat:** Added transparent `public/logo.png` to `Navbar.tsx` and extracted CV/socials into `src/config/profile.ts` and `src/config/socials.ts`.
+
+## 2026-12-09
+- **perf:** Capped `GlobalCanvas.tsx` DPR at `[1, 1.5]`, reduced `Sparkles` counts, throttled `AsciiMatrixBackground.tsx` to ~24 FPS with `IntersectionObserver`, and replaced `blur-3xl` in `Hero3D.tsx` with `radial-gradient`.
+- **feat:** Added `public/qr-danger-labs.svg` and `InstagramConnectCard.tsx` (`@danger.labs` QR, Follow button, `7559121720` call/WhatsApp).
+- **fix:** Configured `output: 'export'`, `basePath: '/danger-design-portfolio'`, and `./out` artifact upload in `.github/workflows/deploy.yml` for GitHub Pages.
