@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **feat(work):** Converted `WorkSection.tsx` (109 LOC) to a Tinder-style swipeable full-image (`object-contain`) card stack with touch drag/swipe and `44×44px` arrows.
 - **fix,perf(hero,nav):** Tightened `Hero3D.tsx` (68 LOC) for mobile with Danger Labs logo and 1-line summary; wrapped `logo.png` (`Navbar.tsx`) and `qr-danger-labs.svg` (`InstagramConnectCard.tsx`, 81 LOC) with `basePath`.
 - **refactor(work):** Replaced 14 `SYSTEM_XX` boxes in `WorkSection.tsx` (87 LOC) with a clean, mobile-first 4-card **Featured Projects** showcase.
 - **feat(hero):** Enabled muted YouTube Shorts autoplay (`autoplay=1&mute=1`) and 12s auto-scroll carousel in `PhoneMockup.tsx` (115 LOC).

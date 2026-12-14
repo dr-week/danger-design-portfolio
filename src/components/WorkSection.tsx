@@ -1,7 +1,8 @@
 "use client";
 
+import { useState, useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { portfolioItems } from "@/config/portfolio";
 
 interface WorkSectionProps {
@@ -23,63 +24,84 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
       )
     : portfolioItems.slice(0, 4);
 
+  const [index, setIndex] = useState(0);
+  const [dragX, setDragX] = useState(0);
+  const startX = useRef<number | null>(null);
+
+  const current = items[index] ?? items[0];
+  if (!current) return null;
+
+  const goPrev = () => setIndex((i) => (i - 1 + items.length) % items.length);
+  const goNext = () => setIndex((i) => (i + 1) % items.length);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    startX.current = e.touches[0].clientX;
+  };
+  const onTouchMove = (e: React.TouchEvent) => {
+    if (startX.current === null) return;
+    setDragX(e.touches[0].clientX - startX.current);
+  };
+  const onTouchEnd = () => {
+    if (Math.abs(dragX) > 50) dragX < 0 ? goNext() : goPrev();
+    startX.current = null;
+    setDragX(0);
+  };
+
   return (
-    <section
-      id="archive"
-      className="px-6 md:px-12 lg:px-24 py-16 md:py-24 border-t border-border bg-bg"
-    >
-      <div className="max-w-6xl mx-auto space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <section id="archive" className="px-5 md:px-12 lg:px-24 py-14 md:py-20 border-t border-border bg-bg">
+      <div className="max-w-3xl mx-auto space-y-6">
+        <div className="flex items-end justify-between gap-4">
           <div>
             <span className="font-mono text-xs text-amber-400 uppercase tracking-widest">
-              // SELECTED WORK
+              // SWIPE WORK ({index + 1}/{items.length})
             </span>
-            <h2 className="text-3xl md:text-4xl font-black tracking-tight text-text-primary uppercase mt-1">
-              Featured Projects
+            <h2 className="text-2xl md:text-3xl font-black tracking-tight text-text-primary uppercase mt-1">
+              Featured Work
             </h2>
           </div>
-          <p className="font-mono text-xs text-zinc-400 max-w-sm">
-            Real brand, motion, and web work crafted for clarity and conversion.
-          </p>
+
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={goPrev} aria-label="Previous card" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface border border-border hover:border-amber-400 text-zinc-200 hover:text-amber-400 transition-colors">
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button type="button" onClick={goNext} aria-label="Next card" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface border border-border hover:border-amber-400 text-zinc-200 hover:text-amber-400 transition-colors">
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {items.map((item) => (
-            <Link
-              key={item.id}
-              href={`/work/${item.slug}`}
-              className="group bg-surface border border-border/80 active:border-amber-400 md:hover:border-amber-400/70 rounded-lg overflow-hidden flex flex-col transition-colors"
-            >
-              <div className="relative w-full aspect-[16/10] overflow-hidden bg-zinc-900">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
+        {/* Tinder-style Swipeable Card */}
+        <div
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          style={{
+            transform: `translateX(${dragX}px) rotate(${(dragX * 0.03).toFixed(2)}deg)`,
+            transition: dragX === 0 ? "transform 0.25s ease-out" : "none",
+          }}
+          className="bg-surface border border-border/80 rounded-xl overflow-hidden shadow-2xl select-none touch-pan-y"
+        >
+          <div className="w-full aspect-[4/3] bg-zinc-950 flex items-center justify-center p-2">
+            <img
+              src={current.image}
+              alt={current.title}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-contain rounded-lg"
+            />
+          </div>
 
-              <div className="p-5 flex flex-col justify-between flex-1 space-y-3">
-                <div>
-                  <span className="inline-block font-mono text-[10px] text-amber-400 uppercase tracking-widest bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
-                    {item.techStack.slice(0, 2).join(" · ")}
-                  </span>
-                  <h3 className="text-lg font-bold text-text-primary mt-2">
-                    {item.title}
-                  </h3>
-                  <p className="font-mono text-xs text-zinc-400 mt-1 line-clamp-2">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="pt-2 flex items-center gap-1.5 font-mono text-xs text-amber-400 uppercase tracking-wider">
-                  <span>View Case Study</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </div>
-              </div>
+          <div className="p-5 space-y-2 border-t border-border/60">
+            <span className="inline-block font-mono text-[10px] text-amber-400 uppercase tracking-widest bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
+              {current.techStack.slice(0, 3).join(" · ")}
+            </span>
+            <h3 className="text-xl font-bold text-text-primary">{current.title}</h3>
+            <p className="font-mono text-xs text-zinc-400">{current.description}</p>
+            <Link href={`/work/${current.slug}`} className="inline-flex items-center gap-1.5 pt-1 font-mono text-xs text-amber-400 uppercase tracking-wider">
+              <span>View Case Study</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
-          ))}
+          </div>
         </div>
       </div>
     </section>
