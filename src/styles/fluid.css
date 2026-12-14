@@ -1,0 +1,27 @@
+/* Fluid Responsive Formulas — Adapts smoothly from 320px mobile to 1440px+ desktop */
+:root {
+  --fluid-h1: clamp(1.85rem, 4.2vw + 0.75rem, 3.75rem);
+  --fluid-h2: clamp(1.5rem, 2.8vw + 0.6rem, 2.5rem);
+  --fluid-body: clamp(0.8125rem, 0.4vw + 0.72rem, 1rem);
+  --fluid-pad-x: clamp(1rem, 4vw, 6rem);
+  --fluid-pad-y: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.fluid-container {
+  padding-inline: var(--fluid-pad-x);
+  padding-block: var(--fluid-pad-y);
+}
+
+.fluid-h1 {
+  font-size: var(--fluid-h1);
+  line-height: 1.05;
+}
+
+.fluid-h2 {
+  font-size: var(--fluid-h2);
+  line-height: 1.15;
+}
+
+.fluid-body {
+  font-size: var(--fluid-body);
+}
