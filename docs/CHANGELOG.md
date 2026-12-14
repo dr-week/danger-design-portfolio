@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **refactor,feat(portfolio):** Split `portfolio.ts` (262 LOC) into `portfolioTypes.ts` (19 LOC), `projectsPart1.ts` (125 LOC), `projectsPart2.ts` (123 LOC), and `portfolio.ts` (6 LOC); added `src/utils/path.ts` (`withBasePath`, 8 LOC) and compressed Drive portfolio assets (`public/portfolio/work-01..04.webp`, < 150KB each).
 - **feat(media):** Added `src/data/instagram-posts.ts` (55 LOC), `InstagramPostGrid.tsx` (54 LOC), and `/public/images/{culture,spatial}/` wired into `culture/page.tsx` (24 LOC) and `spatial/page.tsx` (30 LOC) with `4:5`/`1:1` lazy-loaded cards.
 - **feat(hero):** Upgraded `PhoneMockup.tsx` (139 LOC) + `phone-mockup.css` (93 LOC) to a true 3D 9:16 vertical iPhone chassis with extruded metallic edge, physical buttons, desktop hover tilt, mobile static angle, and 6 verified `@DishantNaik` YouTube Shorts in `videoData.ts` (38 LOC).
 - **feat(hero,services):** Restored lightweight 3D YouTube `PhoneMockup.tsx` (112 LOC, `44x44px` side buttons + touch swipe + YouTube facade), consolidated services into 3 pillars (`ServicesPillars.tsx`, 75 LOC), and refactored `Hero3D.tsx` (73 LOC) for Android mobile.
