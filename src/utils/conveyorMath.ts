@@ -24,11 +24,13 @@ export function wrapRelative(raw: number, totalTrack: number): number {
   return ((((raw + half) % totalTrack) + totalTrack) % totalTrack) - half;
 }
 
-export function getWheelTransform(d: number, radius = 1600) {
-  const angle = d / radius;
-  const x = Math.sin(angle) * radius;
-  const y = (1 - Math.cos(angle)) * radius;
-  const rotateDeg = angle * (180 / Math.PI);
+const FLAT_HALF_WIDTH = 320;
+
+export function getWheelTransform(d: number) {
+  const excess = Math.max(0, Math.abs(d) - FLAT_HALF_WIDTH);
+  const x = d;
+  const y = excess * excess * 0.00045;
+  const rotateDeg = Math.sign(d) * Math.min(18, excess * 0.028);
   const opacity = Math.max(0.25, 1 - Math.abs(d) / 1400);
   const zIndex = Math.max(1, Math.round(20 - Math.abs(d) / 80));
   return { x, y, rotateDeg, opacity, zIndex };

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **fix(work):** Fixed `WorkConveyor.tsx` auto-scroll with default `BASE_SPEED` (`0.65 px/frame`) and ref-only `arrowDirRef`/`isVisibleRef`, and flattened middle of deck (`FLAT_HALF_WIDTH = 320`) in `conveyorMath.ts`.
 - **feat(effects):** Added delayed `DigitalFireTrail.tsx` canvas mouse trail (100-particle cap, `0.14` lerp emitter, pixel embers, desktop-only) mounted in `layout.tsx`.
 - **fix(work):** Fixed `WorkConveyor.tsx` initial card positioning on mount (`layoutCards()`), set `min-height: 460px` on `.conveyor-stage` in `work-conveyor.css`, and trimmed `WorkConveyor.tsx` to <= 150 LOC.
 - **feat(work):** Added left/right flank arrow buttons (`< / >`) to `WorkConveyor.tsx` and `work-conveyor.css` with hover-glide acceleration, orange-gradient glow, and single-card click stepping.

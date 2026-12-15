@@ -90,7 +90,7 @@
 | `src/components/work/work-conveyor.css` | 82 | OK |
 | `src/components/work/WorkArchiveGrid.tsx` | 98 | OK |
 | `src/components/work/WorkCard.tsx` | 49 | OK |
-| `src/components/work/WorkConveyor.tsx` | 152 | OVER 150 |
+| `src/components/work/WorkConveyor.tsx` | 155 | OVER 150 |
 | `src/components/work/WorkModal.tsx` | 93 | OK |
 | `src/components/WorkSection.tsx` | 77 | OK |
 | `src/config/flags.ts` | 5 | OK |
@@ -117,7 +117,7 @@
 | `src/utils/audio.ts` | 119 | OK |
 | `src/utils/cardDealer.ts` | 29 | OK |
 | `src/utils/cn.ts` | 6 | OK |
-| `src/utils/conveyorMath.ts` | 45 | OK |
+| `src/utils/conveyorMath.ts` | 47 | OK |
 | `src/utils/deckUtils.ts` | 32 | OK |
 | `src/utils/mdx.ts` | 58 | OK |
 | `src/utils/path.ts` | 8 | OK |
