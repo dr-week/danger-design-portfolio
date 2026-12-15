@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { REEL_VIDEOS, getRandomReelIndex } from "@/config/videoData";
+import { REEL_VIDEOS, getRandomReelIndex, type ReelVideo } from "@/config/videoData";
 import { useYoutubePlayer } from "@/hooks/useYoutubePlayer";
 import { playClickSound, playSwipeHum } from "@/utils/audio";
 import PhoneControls from "./PhoneControls";
@@ -11,11 +11,12 @@ import "./phone-mockup.css";
 const getRandomDelay = () => 12000 + Math.floor(Math.random() * 8001);
 
 interface PhoneMockupProps {
+  playlist?: ReelVideo[];
   activeIndex?: number;
   onSelectIndex?: (index: number) => void;
 }
 
-export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupProps) {
+export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSelectIndex }: PhoneMockupProps) {
   const [internalIndex, setInternalIndex] = useState(0);
   const index = activeIndex ?? internalIndex;
   const setIndex = useCallback((updater: number | ((prev: number) => number)) => {
@@ -29,9 +30,10 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
   const videoRef = useRef<HTMLVideoElement>(null);
   const touchStartY = useRef<number | null>(null);
   const chassisRef = useRef<HTMLDivElement>(null);
-  const current = REEL_VIDEOS[index];
-  const prevId = REEL_VIDEOS[(index - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length].id;
-  const nextId = REEL_VIDEOS[(index + 1) % REEL_VIDEOS.length].id;
+  const total = playlist.length;
+  const current = playlist[index % total];
+  const prevId = playlist[(index - 1 + total) % total].id;
+  const nextId = playlist[(index + 1) % total].id;
 
   const { hostRef: ytHostRef, isPlaying: ytPlaying } = useYoutubePlayer(
     current.id,
@@ -48,8 +50,8 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
     setIndex(compute);
   }, [setIndex]);
 
-  const goPrev = useCallback(() => step((p) => (p - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length), [step]);
-  const goNext = useCallback(() => step((p) => (p + 1) % REEL_VIDEOS.length), [step]);
+  const goPrev = useCallback(() => step((p) => (p - 1 + total) % total), [step, total]);
+  const goNext = useCallback(() => step((p) => (p + 1) % total), [step, total]);
   const goRandom = useCallback(() => step((p) => getRandomReelIndex(p)), [step]);
 
   useEffect(() => {
@@ -122,7 +124,7 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
           <PhoneScreen
             current={current}
             index={index}
-            total={REEL_VIDEOS.length}
+            total={total}
             isVisible={isVisible}
             isMuted={isMuted}
             videoRef={videoRef}
@@ -135,7 +137,7 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
 
       <PhoneControls
         index={index}
-        total={REEL_VIDEOS.length}
+        total={total}
         isMuted={isMuted}
         onPrev={goPrev}
         onNext={goNext}

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat(hero,video):** Added `src/utils/shuffleReels.ts` (Fisher-Yates shuffle + `sessionStorage` `last_hero_reel` no-repeat guard) and synced shuffled `playlist` state across `Hero3D.tsx`, `PhoneMockup.tsx`, and `FloatingReelCards.tsx` on client mount.
 - **feat(work):** Built Random Edge-Pop Card Deck (`src/data/cardPool.ts`, `src/utils/cardDealer.ts`, `WorkDeck.tsx`, `WorkCard.tsx`, `WorkSection.tsx`, `work-deck.css`) with Fisher-Yates initial 4-card deal, zero-duplicate `popRandomCard` on outer-card hover (`600ms` cooldown) and mobile `<` / `>` deal buttons, and `ALL`/`BRANDING`/`CAMPAIGNS`/`PRINT`/`AI AUTOMATION` filters.
 - **feat,fix(work):** Added `src/utils/deckUtils.ts` (`shuffleProjects`, `matchesCategory`, `getCircularWindow`), extracted `WorkDeck.tsx` with 20% desktop edge-hover circular rotation (`650ms` interval) and mobile `<` / `>` steppers, normalized `projectsPart2.ts` categories, routed `WorkCard.tsx` clicks to `/work`, and created `src/app/work/page.tsx` + `WorkArchiveGrid.tsx` for the full portfolio gallery.
 - **feat,refactor(work):** Replaced Featured Work items (`projectsPart1.ts`) with 4 clean, brand-free projects mapped to compressed `.webp` exports (`public/portfolio/work-01..04.webp`, `< 145KB` each) from Google Drive (`Retail Packaging System`, `Civic Festival & Event Graphics`, `Property Brochure & QR Menus`, `Brand Systems & Web Layouts`); stripped `techStack` clutter from `WorkCard.tsx` and `WorkModal.tsx` and aligned `WorkSection.tsx` filters.

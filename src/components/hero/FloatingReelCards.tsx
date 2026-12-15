@@ -1,16 +1,17 @@
 "use client";
 
-import { REEL_VIDEOS } from "@/config/videoData";
+import { REEL_VIDEOS, type ReelVideo } from "@/config/videoData";
 import { playSwipeHum } from "@/utils/audio";
 import "./reel-dock.css";
 
 interface FloatingReelCardsProps {
+  playlist?: ReelVideo[];
   activeIndex: number;
   onSelect: (index: number) => void;
 }
 
-export default function FloatingReelCards({ activeIndex, onSelect }: FloatingReelCardsProps) {
-  const total = REEL_VIDEOS.length;
+export default function FloatingReelCards({ playlist = REEL_VIDEOS, activeIndex, onSelect }: FloatingReelCardsProps) {
+  const total = playlist.length;
   const slots = [
     { offset: -1, idx: (activeIndex - 1 + total) % total },
     { offset: 0, idx: activeIndex },
@@ -23,7 +24,7 @@ export default function FloatingReelCards({ activeIndex, onSelect }: FloatingRee
       aria-label="Reel selector"
     >
       {slots.map(({ offset, idx }) => {
-        const video = REEL_VIDEOS[idx];
+        const video = playlist[idx];
         const isActive = offset === 0;
         return (
           <button

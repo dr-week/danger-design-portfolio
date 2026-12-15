@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { REEL_VIDEOS } from "@/config/videoData";
+import { REEL_VIDEOS, type ReelVideo } from "@/config/videoData";
+import { shuffleReels } from "@/utils/shuffleReels";
 import AsciiMatrixBackground from "@/components/ui/AsciiMatrixBackground";
 import PhoneMockup from "@/components/ui/PhoneMockup";
 import ViewportFrame from "@/components/hud/ViewportFrame";
@@ -12,9 +13,11 @@ import FloatingReelCards from "@/components/hero/FloatingReelCards";
 import StageOrnaments from "@/components/hero/StageOrnaments";
 
 export default function Hero3D() {
+  const [playlist, setPlaylist] = useState<ReelVideo[]>(REEL_VIDEOS);
   const [activeIndex, setActiveIndex] = useState(0);
   useEffect(() => {
-    setActiveIndex(Math.floor(Math.random() * REEL_VIDEOS.length));
+    setPlaylist(shuffleReels(REEL_VIDEOS));
+    setActiveIndex(0);
   }, []);
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -56,9 +59,9 @@ export default function Hero3D() {
             />
             <StageOrnaments />
             <div className="lg:-mr-4 z-20">
-              <FloatingReelCards activeIndex={activeIndex} onSelect={setActiveIndex} />
+              <FloatingReelCards playlist={playlist} activeIndex={activeIndex} onSelect={setActiveIndex} />
             </div>
-            <PhoneMockup activeIndex={activeIndex} onSelectIndex={setActiveIndex} />
+            <PhoneMockup playlist={playlist} activeIndex={activeIndex} onSelectIndex={setActiveIndex} />
           </motion.div>
         </div>
       </div>
