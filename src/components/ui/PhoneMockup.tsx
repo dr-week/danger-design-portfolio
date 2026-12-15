@@ -97,9 +97,7 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
     }
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartY.current = e.touches[0].clientY;
-  };
+  const handleTouchStart = (e: React.TouchEvent) => { touchStartY.current = e.touches[0].clientY; };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (touchStartY.current === null) return;
@@ -118,9 +116,8 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
   };
 
   const handleMouseLeave = () => {
-    if (!chassisRef.current) return;
-    chassisRef.current.style.setProperty("--ry", "-15deg");
-    chassisRef.current.style.setProperty("--rx", "5deg");
+    chassisRef.current?.style.setProperty("--ry", "-15deg");
+    chassisRef.current?.style.setProperty("--rx", "5deg");
   };
 
   return (
