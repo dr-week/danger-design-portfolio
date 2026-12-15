@@ -11,12 +11,12 @@ const PILLS = ["3D & MOTION", "BRAND DESIGN", "VFX & CGI", "WEB & AI SYSTEMS"];
 
 export default function HeroLeft() {
   return (
-    <div className="space-y-4 md:space-y-5 text-center lg:text-left">
+    <div className="space-y-3 md:space-y-5 text-center lg:text-left">
       {/* Prominent 3D Animated Brand Emblem */}
-      <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-        <div className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-[#111114]/90 border border-orange-500/35 shadow-lg shadow-orange-500/15">
+      <div className="flex flex-row items-center justify-center lg:justify-start gap-3">
+        <div className="relative flex items-center justify-center w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-[#111114]/90 border border-orange-500/35 shadow-lg shadow-orange-500/15">
           <div className="absolute inset-0 rounded-2xl glow-brand-orange pointer-events-none" />
-          <BrandLogo3D size={48} className="relative z-10 w-11 h-11 md:w-12 md:h-12" />
+          <BrandLogo3D size={48} className="relative z-10 w-9 h-9 md:w-12 md:h-12" />
         </div>
         <div className="inline-flex items-center gap-2 border border-orange-500/30 bg-[#111114]/90 px-3.5 py-1.5 text-[10px] font-mono text-zinc-300 uppercase tracking-widest rounded-full">
           <AdaptiveText

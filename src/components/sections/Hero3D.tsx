@@ -34,7 +34,7 @@ export default function Hero3D() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative w-full min-h-[100svh] flex flex-col justify-between pt-16 overflow-hidden bg-bg"
+      className="relative w-full md:min-h-[100svh] flex flex-col justify-between pt-14 md:pt-16 overflow-hidden bg-bg"
     >
       <ViewportFrame />
 
@@ -42,8 +42,8 @@ export default function Hero3D() {
         <AsciiMatrixBackground color="#ff6b00" opacity={0.15} fontSize={12} interactive />
       </motion.div>
 
-      <div className="relative z-10 flex-1 flex items-center px-5 md:px-12 lg:px-16 py-6">
-        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+      <div className="relative z-10 flex-1 flex items-start lg:items-center px-5 md:px-12 lg:px-16 pt-2 pb-5 md:py-6">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           <motion.div style={{ y: yText }} className="lg:col-span-6">
             <HeroLeft />
           </motion.div>
