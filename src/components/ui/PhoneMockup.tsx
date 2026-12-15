@@ -2,9 +2,9 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { REEL_VIDEOS } from "@/config/videoData";
-import { withBasePath } from "@/utils/path";
 import { playClickSound, playSwipeHum } from "@/utils/audio";
 import PhoneControls from "./PhoneControls";
+import PhoneScreen from "./PhoneScreen";
 import "./phone-mockup.css";
 
 const getRandomDelay = () => 12000 + Math.floor(Math.random() * 8001);
@@ -131,40 +131,15 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
           <span className="iphone-btn-vol-up" aria-hidden="true" />
           <span className="iphone-btn-vol-down" aria-hidden="true" />
 
-          <div className="iphone-screen">
-            <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-20 border border-zinc-800" />
-            <div className="iphone-glare" />
-
-            {isVisible && current.localSrc ? (
-              <video
-                ref={videoRef}
-                key={current.localSrc}
-                src={withBasePath(current.localSrc)}
-                autoPlay
-                muted={isMuted}
-                loop
-                playsInline
-                preload="metadata"
-                className="w-full h-full object-cover"
-              />
-            ) : isVisible ? (
-              <iframe
-                ref={iframeRef}
-                key={current.id}
-                src={`https://www.youtube.com/embed/${current.id}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&enablejsapi=1&playsinline=1&loop=1&playlist=${current.id}&rel=0&modestbranding=1`}
-                title={current.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                className="w-full h-full border-0 pointer-events-none scale-[1.35]"
-              />
-            ) : null}
-
-            <div className="absolute bottom-3 left-3 right-3 z-20 pointer-events-none bg-black/65 backdrop-blur-sm rounded-md px-2.5 py-1.5">
-              <span className="font-mono text-[10px] text-amber-400 uppercase tracking-widest">
-                {current.category} · {index + 1}/{REEL_VIDEOS.length}
-              </span>
-              <p className="text-xs font-bold text-white truncate">{current.title}</p>
-            </div>
-          </div>
+          <PhoneScreen
+            current={current}
+            index={index}
+            total={REEL_VIDEOS.length}
+            isVisible={isVisible}
+            isMuted={isMuted}
+            videoRef={videoRef}
+            iframeRef={iframeRef}
+          />
         </div>
       </div>
 
