@@ -52,7 +52,7 @@ export default function FloatingReelCards({ playlist = REEL_VIDEOS, activeIndex,
                   isActive ? "text-orange-400" : "text-zinc-500"
                 }`}
               >
-                REEL 0{idx + 1}
+                REEL {String(idx + 1).padStart(2, "0")}
               </span>
               <span className="block text-[11px] font-bold text-zinc-100 whitespace-nowrap">
                 {video.title}

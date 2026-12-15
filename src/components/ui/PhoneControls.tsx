@@ -49,7 +49,7 @@ export default function PhoneControls({
       </button>
 
       <span className="font-mono text-[10px] text-orange-400 bg-surface/90 border border-orange-500/30 px-2 py-1 rounded-full">
-        0{index + 1}/0{total}
+        {String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
       </span>
     </div>
   );

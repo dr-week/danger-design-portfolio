@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat,fix(hero,video):** Expanded `REEL_VIDEOS` in `videoData.ts` from 6 to all 48 `@DishantNaik` Shorts (oEmbed-verified, titles `<= 22` chars) and added automatic `onError` skip (`useYoutubePlayer.ts`, `PhoneMockup.tsx`, `Hero3D.tsx`) to filter out any restricted/non-embeddable videos at runtime.
 - **feat(hero,video):** Added `src/utils/shuffleReels.ts` (Fisher-Yates shuffle + `sessionStorage` `last_hero_reel` no-repeat guard) and synced shuffled `playlist` state across `Hero3D.tsx`, `PhoneMockup.tsx`, and `FloatingReelCards.tsx` on client mount.
 - **feat(work):** Built Random Edge-Pop Card Deck (`src/data/cardPool.ts`, `src/utils/cardDealer.ts`, `WorkDeck.tsx`, `WorkCard.tsx`, `WorkSection.tsx`, `work-deck.css`) with Fisher-Yates initial 4-card deal, zero-duplicate `popRandomCard` on outer-card hover (`600ms` cooldown) and mobile `<` / `>` deal buttons, and `ALL`/`BRANDING`/`CAMPAIGNS`/`PRINT`/`AI AUTOMATION` filters.
 - **feat,fix(work):** Added `src/utils/deckUtils.ts` (`shuffleProjects`, `matchesCategory`, `getCircularWindow`), extracted `WorkDeck.tsx` with 20% desktop edge-hover circular rotation (`650ms` interval) and mobile `<` / `>` steppers, normalized `projectsPart2.ts` categories, routed `WorkCard.tsx` clicks to `/work`, and created `src/app/work/page.tsx` + `WorkArchiveGrid.tsx` for the full portfolio gallery.

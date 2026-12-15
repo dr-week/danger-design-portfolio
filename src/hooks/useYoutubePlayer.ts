@@ -22,6 +22,7 @@ interface YTNamespace {
       events?: {
         onReady?: () => void;
         onStateChange?: (e: { data: number }) => void;
+        onError?: (e: { data: number }) => void;
       };
     }
   ) => YTPlayerInstance;
@@ -34,11 +35,16 @@ export function useYoutubePlayer(
   nextId: string,
   isVisible: boolean,
   isMuted: boolean,
-  enabled: boolean
+  enabled: boolean,
+  onError?: (failedId: string) => void
 ) {
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
   const readyRef = useRef(false);
+  const onErrorRef = useRef(onError);
+  const videoIdRef = useRef(videoId);
+  onErrorRef.current = onError;
+  videoIdRef.current = videoId;
   const [isPlaying, setIsPlaying] = useState(false);
 
   // Prefetch only prev & next cover thumbnails
@@ -68,6 +74,9 @@ export function useYoutubePlayer(
           },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.PLAYING) setIsPlaying(true);
+          },
+          onError: () => {
+            onErrorRef.current?.(videoIdRef.current);
           },
         },
       });

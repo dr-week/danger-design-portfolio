@@ -14,9 +14,10 @@ interface PhoneMockupProps {
   playlist?: ReelVideo[];
   activeIndex?: number;
   onSelectIndex?: (index: number) => void;
+  onRestricted?: (failedId: string) => void;
 }
 
-export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSelectIndex }: PhoneMockupProps) {
+export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSelectIndex, onRestricted }: PhoneMockupProps) {
   const [internalIndex, setInternalIndex] = useState(0);
   const index = activeIndex ?? internalIndex;
   const setIndex = useCallback((updater: number | ((prev: number) => number)) => {
@@ -41,7 +42,8 @@ export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSel
     nextId,
     isVisible,
     isMuted,
-    !current.localSrc
+    !current.localSrc,
+    onRestricted
   );
 
   const step = useCallback((compute: (prev: number) => number) => {
@@ -52,7 +54,7 @@ export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSel
 
   const goPrev = useCallback(() => step((p) => (p - 1 + total) % total), [step, total]);
   const goNext = useCallback(() => step((p) => (p + 1) % total), [step, total]);
-  const goRandom = useCallback(() => step((p) => getRandomReelIndex(p)), [step]);
+  const goRandom = useCallback(() => step((p) => getRandomReelIndex(p, total)), [step, total]);
 
   useEffect(() => {
     if (activeIndex === undefined) setInternalIndex(getRandomReelIndex());

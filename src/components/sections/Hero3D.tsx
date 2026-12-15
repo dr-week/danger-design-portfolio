@@ -61,7 +61,17 @@ export default function Hero3D() {
             <div className="lg:-mr-4 z-20">
               <FloatingReelCards playlist={playlist} activeIndex={activeIndex} onSelect={setActiveIndex} />
             </div>
-            <PhoneMockup playlist={playlist} activeIndex={activeIndex} onSelectIndex={setActiveIndex} />
+            <PhoneMockup
+              playlist={playlist}
+              activeIndex={activeIndex}
+              onSelectIndex={setActiveIndex}
+              onRestricted={(badId) =>
+                setPlaylist((prev) => {
+                  const next = prev.filter((v) => v.id !== badId);
+                  return next.length > 0 ? next : prev;
+                })
+              }
+            />
           </motion.div>
         </div>
       </div>
