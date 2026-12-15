@@ -15,7 +15,7 @@
   --rx: 5deg;
   --ry: -15deg;
   position: relative;
-  width: 215px;
+  width: clamp(175px, 22vw, 240px);
   padding: 7px;
   border-radius: 2.15rem;
   background: linear-gradient(145deg, #2b2b30, #111114 60%, #1f1f24);

@@ -8,7 +8,7 @@ import { withBasePath } from "@/utils/path";
 
 export default function Hero3D() {
   return (
-    <section className="relative w-full flex items-center px-5 md:px-12 lg:px-24 pt-20 pb-10 lg:min-h-[85vh] overflow-hidden bg-bg">
+    <section className="relative w-full flex items-center fluid-container pt-20 pb-10 lg:min-h-[85vh] overflow-hidden bg-bg">
       <AsciiMatrixBackground color="#f59e0b" opacity={0.12} fontSize={12} interactive />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -25,11 +25,11 @@ export default function Hero3D() {
             <span>DANGER.LABS</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-text-primary uppercase leading-[1.05]">
+          <h1 className="fluid-h1 font-black tracking-tight text-text-primary uppercase">
             Motion, Brand &amp; <span className="text-amber-400">AI Systems</span>
           </h1>
 
-          <p className="font-mono text-xs sm:text-sm text-zinc-300 max-w-md mx-auto lg:mx-0">
+          <p className="font-mono fluid-body text-zinc-300 max-w-md mx-auto lg:mx-0">
             Video reels, brand identity &amp; web automation.
           </p>
 
