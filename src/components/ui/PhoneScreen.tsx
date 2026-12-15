@@ -1,6 +1,7 @@
 "use client";
 
 import type { RefObject } from "react";
+import { Play } from "lucide-react";
 import type { ReelVideo } from "@/config/videoData";
 import { withBasePath } from "@/utils/path";
 
@@ -14,6 +15,7 @@ interface PhoneScreenProps {
   ytHostRef: RefObject<HTMLDivElement | null>;
   isPlaying: boolean;
   onVideoPlaying: () => void;
+  onPlayClick?: () => void;
 }
 
 export default function PhoneScreen({
@@ -26,6 +28,7 @@ export default function PhoneScreen({
   ytHostRef,
   isPlaying,
   onVideoPlaying,
+  onPlayClick,
 }: PhoneScreenProps) {
   return (
     <div className="iphone-screen">
@@ -39,6 +42,19 @@ export default function PhoneScreen({
           isPlaying ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       />
+
+      {!isPlaying && onPlayClick && (
+        <button
+          type="button"
+          onClick={onPlayClick}
+          aria-label="Play reel"
+          className="absolute inset-0 z-20 flex items-center justify-center bg-black/20"
+        >
+          <span className="w-12 h-12 rounded-full bg-black/75 border border-orange-500/60 flex items-center justify-center text-orange-400">
+            <Play className="w-5 h-5 fill-current ml-0.5" />
+          </span>
+        </button>
+      )}
 
       {isVisible && current.localSrc ? (
         <video
@@ -63,7 +79,7 @@ export default function PhoneScreen({
         </div>
       )}
 
-      <div className="absolute bottom-3 left-3 right-3 z-20 pointer-events-none bg-black/65 backdrop-blur-sm rounded-md px-2.5 py-1.5">
+      <div className="absolute bottom-3 left-3 right-3 z-20 pointer-events-none bg-black/80 md:bg-black/65 md:backdrop-blur-sm rounded-md px-2.5 py-1.5">
         <span className="font-mono text-[10px] text-amber-400 uppercase tracking-widest">
           {current.category} · {index + 1}/{total}
         </span>

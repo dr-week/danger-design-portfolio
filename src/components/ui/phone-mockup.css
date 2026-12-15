@@ -21,6 +21,7 @@
   background: linear-gradient(145deg, #2b2b30, #111114 60%, #1f1f24);
   border: 1.5px solid rgba(255, 255, 255, 0.16);
   transform-style: preserve-3d;
+  touch-action: pan-y;
   animation: iphone-levitate 5.5s ease-in-out infinite;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow:
@@ -92,6 +93,9 @@
   .iphone-chassis {
     width: 190px;
     transform: rotateX(4deg) rotateY(-10deg);
+    transform-style: flat;
+    animation: none;
     transition: none;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
   }
 }

@@ -20,7 +20,7 @@ export default function FloatingReelCards({ playlist = REEL_VIDEOS, activeIndex,
 
   return (
     <div
-      className="reel-dock-mask flex lg:flex-col gap-2.5 z-20 px-2 py-4 lg:py-6 overflow-x-auto lg:overflow-visible max-w-full"
+      className="reel-dock-mask hidden sm:flex lg:flex-col gap-2.5 z-20 px-2 py-4 lg:py-6 overflow-x-auto lg:overflow-visible max-w-full"
       aria-label="Reel selector"
     >
       {slots.map(({ offset, idx }) => {

@@ -115,7 +115,16 @@ export function useYoutubePlayer(
 
   useEffect(() => {
     if (!readyRef.current || !playerRef.current) return;
-    isVisible ? playerRef.current.playVideo() : playerRef.current.pauseVideo();
+    isVisible && !document.hidden ? playerRef.current.playVideo() : playerRef.current.pauseVideo();
+  }, [isVisible]);
+
+  useEffect(() => {
+    const onVis = () => {
+      if (!readyRef.current || !playerRef.current) return;
+      document.hidden ? playerRef.current.pauseVideo() : isVisible && playerRef.current.playVideo();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
   }, [isVisible]);
 
   const syncMute = useCallback((muted: boolean) => {
@@ -129,5 +138,10 @@ export function useYoutubePlayer(
 
   useEffect(() => { syncMute(isMuted); }, [isMuted, syncMute]);
 
-  return { hostRef, isPlaying, setIsPlaying };
+  const playNow = useCallback(() => {
+    if (!readyRef.current || !playerRef.current) return;
+    playerRef.current.playVideo();
+  }, []);
+
+  return { hostRef, isPlaying, setIsPlaying, playNow };
 }

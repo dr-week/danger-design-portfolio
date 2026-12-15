@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { REEL_VIDEOS, type ReelVideo } from "@/config/videoData";
 import { shuffleReels } from "@/utils/shuffleReels";
+import { useDeviceMode } from "@/hooks/useDeviceMode";
 import AsciiMatrixBackground from "@/components/ui/AsciiMatrixBackground";
 import PhoneMockup from "@/components/ui/PhoneMockup";
 import ViewportFrame from "@/components/hud/ViewportFrame";
@@ -13,6 +14,7 @@ import FloatingReelCards from "@/components/hero/FloatingReelCards";
 import StageOrnaments from "@/components/hero/StageOrnaments";
 
 export default function Hero3D() {
+  const { isMobile } = useDeviceMode();
   const [playlist, setPlaylist] = useState<ReelVideo[]>(REEL_VIDEOS);
   const [activeIndex, setActiveIndex] = useState(0);
   useEffect(() => {
@@ -24,9 +26,9 @@ export default function Hero3D() {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const yBg = useTransform(scrollYProgress, [0, 1], [0, 50]);
-  const yText = useTransform(scrollYProgress, [0, 1], [0, 24]);
-  const yPhone = useTransform(scrollYProgress, [0, 1], [0, -45]);
+  const yBg = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : 50]);
+  const yText = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : 24]);
+  const yPhone = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : -45]);
 
   return (
     <section

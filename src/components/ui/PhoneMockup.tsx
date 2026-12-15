@@ -29,21 +29,15 @@ export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSel
   const [localPlaying, setLocalPlaying] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const touchStartY = useRef<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
   const chassisRef = useRef<HTMLDivElement>(null);
   const total = playlist.length;
   const current = playlist[index % total];
   const prevId = playlist[(index - 1 + total) % total].id;
   const nextId = playlist[(index + 1) % total].id;
 
-  const { hostRef: ytHostRef, isPlaying: ytPlaying } = useYoutubePlayer(
-    current.id,
-    prevId,
-    nextId,
-    isVisible,
-    isMuted,
-    !current.localSrc,
-    onRestricted
+  const { hostRef: ytHostRef, isPlaying: ytPlaying, playNow } = useYoutubePlayer(
+    current.id, prevId, nextId, isVisible, isMuted, !current.localSrc, onRestricted
   );
 
   const step = useCallback((compute: (prev: number) => number) => {
@@ -77,7 +71,7 @@ export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSel
 
   useEffect(() => {
     if (!isVisible) return;
-    const timer = setTimeout(goRandom, getRandomDelay());
+    const timer = setTimeout(() => { if (!document.hidden) goRandom(); }, getRandomDelay());
     return () => clearTimeout(timer);
   }, [index, isVisible, goRandom]);
 
@@ -88,13 +82,12 @@ export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSel
     if (videoRef.current) videoRef.current.muted = nextMuted;
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => { touchStartY.current = e.touches[0].clientY; };
-
+  const handleTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartY.current === null) return;
-    const diff = touchStartY.current - e.changedTouches[0].clientY;
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 40) diff > 0 ? goNext() : goPrev();
-    touchStartY.current = null;
+    touchStartX.current = null;
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -115,7 +108,7 @@ export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSel
     <div ref={containerRef} className="relative flex flex-col md:flex-row items-center justify-center gap-4 select-none">
       <div className="iphone-stage relative" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
         <div
-          className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[78%] h-7 rounded-full bg-black/85 blur-xl"
+          className="hidden md:block pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[78%] h-7 rounded-full bg-black/85 blur-xl"
           aria-hidden="true"
         />
         <div ref={chassisRef} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} className="iphone-chassis">
@@ -133,6 +126,7 @@ export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSel
             ytHostRef={ytHostRef}
             isPlaying={current.localSrc ? localPlaying : ytPlaying}
             onVideoPlaying={() => setLocalPlaying(true)}
+            onPlayClick={() => (current.localSrc ? videoRef.current?.play().catch(() => {}) : playNow())}
           />
         </div>
       </div>
