@@ -43,9 +43,15 @@ export default function Hero3D() {
             style={{ y: yPhone }}
             className="lg:col-span-6 flex flex-col-reverse lg:flex-row items-center justify-center gap-3 relative"
           >
-            <div className="absolute inset-0 rounded-full scale-110 pointer-events-none glow-brand-orange" />
+            <div
+              className="absolute inset-0 rounded-full scale-110 pointer-events-none glow-brand-orange"
+              style={{
+                background:
+                  "radial-gradient(circle at 60% 45%, rgba(255, 107, 0, 0.16), transparent 62%)",
+              }}
+            />
             <StageOrnaments />
-            <div className="lg:-mr-6 z-20">
+            <div className="lg:-mr-4 z-20">
               <FloatingReelCards activeIndex={activeIndex} onSelect={setActiveIndex} />
             </div>
             <PhoneMockup activeIndex={activeIndex} onSelectIndex={setActiveIndex} />

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { REEL_VIDEOS } from "@/config/videoData";
+import { useYoutubePlayer } from "@/hooks/useYoutubePlayer";
 import { playClickSound, playSwipeHum } from "@/utils/audio";
 import PhoneControls from "./PhoneControls";
 import PhoneScreen from "./PhoneScreen";
@@ -23,24 +24,33 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
   }, [index, onSelectIndex]);
   const [isMuted, setIsMuted] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
+  const [localPlaying, setLocalPlaying] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const touchStartY = useRef<number | null>(null);
   const chassisRef = useRef<HTMLDivElement>(null);
   const current = REEL_VIDEOS[index];
+  const prevId = REEL_VIDEOS[(index - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length].id;
+  const nextId = REEL_VIDEOS[(index + 1) % REEL_VIDEOS.length].id;
 
-  const postYT = useCallback((func: string, args: unknown[] = []) => {
-    iframeRef.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-  }, []);
+  const { hostRef: ytHostRef, isPlaying: ytPlaying } = useYoutubePlayer(
+    current.id,
+    prevId,
+    nextId,
+    isVisible,
+    isMuted,
+    !current.localSrc
+  );
 
   const goPrev = useCallback(() => {
     playSwipeHum();
+    setLocalPlaying(false);
     setIndex((prev) => (prev - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length);
   }, [setIndex]);
 
   const goNext = useCallback(() => {
     playSwipeHum();
+    setLocalPlaying(false);
     setIndex((prev) => (prev + 1) % REEL_VIDEOS.length);
   }, [setIndex]);
 
@@ -50,19 +60,14 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
     const obs = new IntersectionObserver(
       ([entry]) => {
         setIsVisible(entry.isIntersecting);
-        if (!entry.isIntersecting) {
-          postYT("pauseVideo");
-          videoRef.current?.pause();
-        } else {
-          postYT("playVideo");
-          videoRef.current?.play().catch(() => {});
-        }
+        if (!entry.isIntersecting) videoRef.current?.pause();
+        else videoRef.current?.play().catch(() => {});
       },
       { threshold: 0.35 }
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, [postYT]);
+  }, []);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -75,18 +80,6 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
     if (videoRef.current) videoRef.current.muted = nextMuted;
-    if (nextMuted) {
-      postYT("mute");
-    } else {
-      postYT("unMute");
-      postYT("setVolume", [0]);
-      let vol = 0;
-      const fade = setInterval(() => {
-        vol += 20;
-        postYT("setVolume", [Math.min(vol, 100)]);
-        if (vol >= 100) clearInterval(fade);
-      }, 60);
-    }
   };
 
   const handleTouchStart = (e: React.TouchEvent) => { touchStartY.current = e.touches[0].clientY; };
@@ -114,7 +107,11 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
 
   return (
     <div ref={containerRef} className="relative flex flex-col md:flex-row items-center justify-center gap-4 select-none">
-      <div className="iphone-stage" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+      <div className="iphone-stage relative" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+        <div
+          className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[78%] h-7 rounded-full bg-black/85 blur-xl"
+          aria-hidden="true"
+        />
         <div ref={chassisRef} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} className="iphone-chassis">
           <span className="iphone-btn-power" aria-hidden="true" />
           <span className="iphone-btn-vol-up" aria-hidden="true" />
@@ -127,7 +124,9 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
             isVisible={isVisible}
             isMuted={isMuted}
             videoRef={videoRef}
-            iframeRef={iframeRef}
+            ytHostRef={ytHostRef}
+            isPlaying={current.localSrc ? localPlaying : ytPlaying}
+            onVideoPlaying={() => setLocalPlaying(true)}
           />
         </div>
       </div>

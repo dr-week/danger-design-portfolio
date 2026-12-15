@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15
+- **perf,feat(hero,video):** Replaced YouTube iframe remounting with a single persistent `YT.Player` hook (`useYoutubePlayer.ts`) using `youtube-nocookie.com`, `loadVideoById`, `prev`/`next` thumbnail prefetching, `preconnect` hints in `layout.tsx`, and an instant poster underlay in `PhoneScreen.tsx` + `PhoneMockup.tsx` to eliminate black-screen switch delays.
+- **feat(hero,ui):** Upgraded `FloatingReelCards.tsx` + `reel-dock.css` to a 3-slot sliding window across all 6 `REEL_VIDEOS` (titles `<= 18` chars in `videoData.ts`) with vertical `mask-image` fade, `rotateY(-10deg)` perspective, deep layered shadows, and active orange glow; added grounded elliptical phone shadow, warm radial bezel rim (`Hero3D.tsx`), CTA inner highlight/underglow, and `backdrop-blur-md` pills (`HeroLeft.tsx`).
+
 ## 2026-12-14
 - **feat(hero,logo):** Elevated `BrandLogo3D` into a prominent `48px` 3D animated emblem badge above the Hero headline in `HeroLeft.tsx` (71 LOC) with orange-gradient halo and soothing CTA click SFX.
 - **feat,perf(video,audio):** Added zero-lag native HTML5 `<video>` playback (`localSrc: /videos/reel-01.mp4`) in `PhoneMockup.tsx` (145 LOC), `PhoneScreen.tsx` (62 LOC), `PhoneControls.tsx` (56 LOC), & `videoData.ts`, and refined `audio.ts` (119 LOC) with soothing sine-based click, swipe, and card-select SFX.

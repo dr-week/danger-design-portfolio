@@ -42,7 +42,7 @@ export default function HeroLeft() {
         {PILLS.map((pill) => (
           <span
             key={pill}
-            className="font-mono text-[10px] text-zinc-300 bg-[#111114] border border-zinc-800 px-3 py-1 rounded-full uppercase tracking-wider"
+            className="font-mono text-[10px] text-zinc-300 bg-[#111114]/75 backdrop-blur-md border border-zinc-700/80 px-3 py-1 rounded-full uppercase tracking-wider"
           >
             {pill}
           </span>
@@ -53,7 +53,7 @@ export default function HeroLeft() {
         <a
           href="#contact"
           onClick={playClickSound}
-          className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 bg-brand-gradient text-black font-mono text-xs font-black uppercase tracking-wider rounded-md shadow-lg shadow-orange-500/20"
+          className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 bg-brand-gradient text-black font-mono text-xs font-black uppercase tracking-wider rounded-md shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_28px_-6px_rgba(255,107,0,0.45)] hover:brightness-110 transition-all"
         >
           <span>Start a Project</span>
           <ArrowUpRight className="w-4 h-4" />

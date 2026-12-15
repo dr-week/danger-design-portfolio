@@ -2,6 +2,7 @@
 
 import { REEL_VIDEOS } from "@/config/videoData";
 import { playSwipeHum } from "@/utils/audio";
+import "./reel-dock.css";
 
 interface FloatingReelCardsProps {
   activeIndex: number;
@@ -9,39 +10,51 @@ interface FloatingReelCardsProps {
 }
 
 export default function FloatingReelCards({ activeIndex, onSelect }: FloatingReelCardsProps) {
-  const featured = REEL_VIDEOS.slice(0, 3);
+  const total = REEL_VIDEOS.length;
+  const slots = [
+    { offset: -1, idx: (activeIndex - 1 + total) % total },
+    { offset: 0, idx: activeIndex },
+    { offset: 1, idx: (activeIndex + 1) % total },
+  ];
 
   return (
-    <div className="flex flex-row lg:flex-col gap-2.5 justify-center z-20">
-      {featured.map((reel, idx) => {
-        const isActive = activeIndex === idx;
+    <div
+      className="reel-dock-mask flex lg:flex-col gap-2.5 z-20 px-2 py-4 lg:py-6 overflow-x-auto lg:overflow-visible max-w-full"
+      aria-label="Reel selector"
+    >
+      {slots.map(({ offset, idx }) => {
+        const video = REEL_VIDEOS[idx];
+        const isActive = offset === 0;
         return (
           <button
-            key={reel.id}
+            key={`${offset}-${video.id}`}
             type="button"
             onClick={() => {
               playSwipeHum();
               onSelect(idx);
             }}
-            className={`group flex items-center gap-2.5 p-1.5 pr-3 rounded-lg border backdrop-blur-md text-left transition-all min-h-[44px] ${
+            className={`reel-dock-card group flex items-center gap-2.5 p-2 rounded-xl backdrop-blur-md text-left shrink-0 cursor-pointer ${
               isActive
-                ? "bg-orange-500/15 border-orange-400 shadow-lg shadow-orange-500/10"
-                : "bg-surface/80 border-border/80 hover:border-orange-400/60"
+                ? "reel-dock-card-active opacity-100 translate-y-0"
+                : "opacity-60 hover:opacity-95"
             }`}
           >
             <img
-              src={`https://i.ytimg.com/vi/${reel.id}/hqdefault.jpg`}
-              alt={reel.title}
+              src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+              alt={video.title}
               loading="lazy"
-              decoding="async"
-              className="w-9 h-12 rounded object-cover shrink-0"
+              className="w-9 h-12 rounded-md object-cover shrink-0 border border-white/10"
             />
-            <div className="hidden sm:block max-w-[120px]">
-              <span className="block font-mono text-[9px] text-orange-400 uppercase tracking-widest">
+            <div className="min-w-[104px] pr-1">
+              <span
+                className={`block font-mono text-[9px] uppercase tracking-widest ${
+                  isActive ? "text-orange-400" : "text-zinc-500"
+                }`}
+              >
                 REEL 0{idx + 1}
               </span>
-              <span className="block text-[11px] font-bold text-zinc-100 truncate">
-                {reel.title}
+              <span className="block text-[11px] font-bold text-zinc-100 whitespace-nowrap">
+                {video.title}
               </span>
             </div>
           </button>

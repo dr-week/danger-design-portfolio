@@ -29,6 +29,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+        <link rel="preconnect" href="https://i.ytimg.com" />
+      </head>
       <body
         className={`${spaceGrotesk.variable} ${caveat.variable} font-sans antialiased w-full overflow-x-hidden min-h-screen`}
         suppressHydrationWarning
