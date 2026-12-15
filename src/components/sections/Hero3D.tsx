@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import AsciiMatrixBackground from "@/components/ui/AsciiMatrixBackground";
 import PhoneMockup from "@/components/ui/PhoneMockup";
+import ScrollGuideDot from "@/components/ui/ScrollGuideDot";
 import { withBasePath } from "@/utils/path";
 
 export default function Hero3D() {
@@ -14,15 +15,19 @@ export default function Hero3D() {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
+  const yBg = useTransform(scrollYProgress, [0, 1], [0, 50]);
   const yText = useTransform(scrollYProgress, [0, 1], [0, 24]);
-  const yPhone = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const yPhone = useTransform(scrollYProgress, [0, 1], [0, -45]);
 
   return (
     <section
+      id="hero"
       ref={sectionRef}
       className="relative w-full flex flex-col justify-center fluid-container pt-20 pb-14 lg:min-h-[90vh] overflow-hidden bg-bg"
     >
-      <AsciiMatrixBackground color="#f59e0b" opacity={0.12} fontSize={12} interactive />
+      <motion.div style={{ y: yBg }} className="absolute inset-0 pointer-events-none">
+        <AsciiMatrixBackground color="#f59e0b" opacity={0.12} fontSize={12} interactive />
+      </motion.div>
 
       <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <motion.div style={{ y: yText }} className="lg:col-span-6 space-y-4 text-center lg:text-left">
@@ -69,16 +74,7 @@ export default function Hero3D() {
         </motion.div>
       </div>
 
-      {/* Animated Bottom Swipe / Scroll Indicator */}
-      <div className="relative z-10 mt-8 flex justify-center">
-        <a
-          href="#archive"
-          className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/80 border border-border/80 hover:border-amber-400 font-mono text-[11px] text-zinc-300 hover:text-amber-400 uppercase tracking-widest transition-colors"
-        >
-          <span>Swipe / Scroll</span>
-          <ChevronDown className="w-4 h-4 animate-bounce text-amber-400" />
-        </a>
-      </div>
+      <ScrollGuideDot />
     </section>
   );
 }
