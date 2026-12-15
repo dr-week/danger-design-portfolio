@@ -1,4 +1,4 @@
-// Zero-Dependency Web Audio API Sound FX Engine
+// Zero-Dependency Soothing Web Audio API Sound FX Engine
 
 let audioCtx: AudioContext | null = null;
 let sfxEnabled = true;
@@ -6,10 +6,8 @@ let sfxEnabled = true;
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-    if (AudioContextClass) {
-      audioCtx = new AudioContextClass();
-    }
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
   }
   if (audioCtx && audioCtx.state === "suspended") {
     audioCtx.resume().catch(() => {});
@@ -26,93 +24,96 @@ export function isSFXEnabled(): boolean {
   return sfxEnabled;
 }
 
-/** High-frequency 1200Hz tactile click sound */
+/** Soft, warm water-drop tap sound for buttons */
 export function playClickSound() {
   if (!sfxEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
-
   try {
+    const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-
     osc.type = "sine";
-    osc.frequency.setValueAtTime(1200, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.04);
-
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
-
+    osc.frequency.setValueAtTime(520, t);
+    osc.frequency.exponentialRampToValueAtTime(260, t + 0.045);
+    gain.gain.setValueAtTime(0.035, t);
+    gain.gain.exponentialRampToValueAtTime(0.0005, t + 0.045);
     osc.connect(gain);
     gain.connect(ctx.destination);
-
-    osc.start();
-    osc.stop(ctx.currentTime + 0.04);
+    osc.start(t);
+    osc.stop(t + 0.045);
   } catch {
-    // Graceful fallback on audio policy restriction
+    // Ignore autoplay policy block
   }
 }
 
-/** Low-frequency 120Hz sub-bass hum for swipes / room changes */
+/** Gentle airy whoosh/chime for reel & card swipes */
 export function playSwipeHum() {
   if (!sfxEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
-
   try {
+    const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(140, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 0.12);
-
-    gain.gain.setValueAtTime(0.15, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
-
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(280, t);
+    osc.frequency.exponentialRampToValueAtTime(180, t + 0.09);
+    gain.gain.setValueAtTime(0.035, t);
+    gain.gain.exponentialRampToValueAtTime(0.0005, t + 0.09);
     osc.connect(gain);
     gain.connect(ctx.destination);
-
-    osc.start();
-    osc.stop(ctx.currentTime + 0.12);
+    osc.start(t);
+    osc.stop(t + 0.09);
   } catch {
-    // Graceful fallback
+    // Ignore autoplay policy block
   }
 }
 
-/** Dynamic Spatial Audio Low-Pass Filter Scrubbing based on scroll velocity */
+/** Soft harmonic two-note chime when opening a card/modal */
+export function playCardSelectSound() {
+  if (!sfxEnabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime;
+    [440, 660].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t + idx * 0.03);
+      gain.gain.setValueAtTime(0.025, t + idx * 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0005, t + idx * 0.03 + 0.11);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t + idx * 0.03);
+      osc.stop(t + idx * 0.03 + 0.11);
+    });
+  } catch {
+    // Ignore autoplay policy block
+  }
+}
+
+/** Subtle warm low-pass scroll filter */
 export function playScrollFilterFrequency(velocity: number) {
   if (!sfxEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
-
   try {
     const absVel = Math.min(Math.abs(velocity), 2000);
-    if (absVel < 300) return;
-
-    // Map velocity to filter cutoff (300Hz to 2400Hz)
-    const cutoff = 300 + (absVel / 2000) * 2100;
-
+    if (absVel < 450) return;
+    const t = ctx.currentTime;
     const osc = ctx.createOscillator();
-    const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
-
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(80, ctx.currentTime);
-
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(cutoff, ctx.currentTime);
-
-    gain.gain.setValueAtTime(0.02, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0005, ctx.currentTime + 0.08);
-
-    osc.connect(filter);
-    filter.connect(gain);
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(140 + (absVel / 2000) * 120, t);
+    gain.gain.setValueAtTime(0.012, t);
+    gain.gain.exponentialRampToValueAtTime(0.0005, t + 0.06);
+    osc.connect(gain);
     gain.connect(ctx.destination);
-
-    osc.start();
-    osc.stop(ctx.currentTime + 0.08);
+    osc.start(t);
+    osc.stop(t + 0.06);
   } catch {
-    // Graceful fallback
+    // Ignore
   }
 }

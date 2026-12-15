@@ -5,6 +5,7 @@ import { portfolioItems, type PortfolioItem } from "@/config/portfolio";
 import WorkCard from "@/components/work/WorkCard";
 import WorkModal from "@/components/work/WorkModal";
 import AdaptiveText from "@/components/ui/AdaptiveText";
+import { playClickSound, playCardSelectSound, playSwipeHum } from "@/utils/audio";
 import "@/components/work/work-deck.css";
 
 interface WorkSectionProps {
@@ -77,7 +78,10 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
             <button
               key={f}
               type="button"
-              onClick={() => setFilter(f)}
+              onClick={() => {
+                playClickSound();
+                setFilter(f);
+              }}
               className={`min-h-[36px] px-3.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider border transition-colors ${
                 filter === f
                   ? "bg-zinc-900 text-white border-zinc-400"
@@ -98,7 +102,10 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
               total={visible.length}
               activeIndex={activeIndex}
               onHover={setActiveIndex}
-              onSelect={setSelected}
+              onSelect={(selectedItem) => {
+                playCardSelectSound();
+                setSelected(selectedItem);
+              }}
             />
           ))}
         </div>
@@ -106,9 +113,18 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
 
       <WorkModal
         item={selected}
-        onClose={() => setSelected(null)}
-        onPrev={() => stepModal(-1)}
-        onNext={() => stepModal(1)}
+        onClose={() => {
+          playClickSound();
+          setSelected(null);
+        }}
+        onPrev={() => {
+          playSwipeHum();
+          stepModal(-1);
+        }}
+        onNext={() => {
+          playSwipeHum();
+          stepModal(1);
+        }}
       />
     </section>
   );

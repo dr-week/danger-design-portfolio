@@ -3,6 +3,8 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ChevronUp, ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { REEL_VIDEOS } from "@/config/videoData";
+import { withBasePath } from "@/utils/path";
+import { playClickSound, playSwipeHum } from "@/utils/audio";
 import "./phone-mockup.css";
 
 const getRandomDelay = () => 12000 + Math.floor(Math.random() * 8001);
@@ -27,6 +29,7 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
   const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const touchStartY = useRef<number | null>(null);
   const chassisRef = useRef<HTMLDivElement>(null);
 
@@ -40,12 +43,14 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
   }, []);
 
   const goPrev = useCallback(() => {
+    playSwipeHum();
     setIndex((prev) => (prev - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length);
-  }, []);
+  }, [setIndex]);
 
   const goNext = useCallback(() => {
+    playSwipeHum();
     setIndex((prev) => (prev + 1) % REEL_VIDEOS.length);
-  }, []);
+  }, [setIndex]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -53,8 +58,13 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
     const obs = new IntersectionObserver(
       ([entry]) => {
         setIsVisible(entry.isIntersecting);
-        if (!entry.isIntersecting) postYT("pauseVideo");
-        else postYT("playVideo");
+        if (!entry.isIntersecting) {
+          postYT("pauseVideo");
+          videoRef.current?.pause();
+        } else {
+          postYT("playVideo");
+          videoRef.current?.play().catch(() => {});
+        }
       },
       { threshold: 0.35 }
     );
@@ -69,8 +79,10 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
   }, [index, isVisible, goNext]);
 
   const toggleMute = () => {
+    playClickSound();
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
+    if (videoRef.current) videoRef.current.muted = nextMuted;
     if (nextMuted) {
       postYT("mute");
     } else {
@@ -123,7 +135,19 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
             <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-20 border border-zinc-800" />
             <div className="iphone-glare" />
 
-            {isVisible && (
+            {isVisible && current.localSrc ? (
+              <video
+                ref={videoRef}
+                key={current.localSrc}
+                src={withBasePath(current.localSrc)}
+                autoPlay
+                muted={isMuted}
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+            ) : isVisible ? (
               <iframe
                 ref={iframeRef}
                 key={current.id}
@@ -132,7 +156,7 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 className="w-full h-full border-0 pointer-events-none scale-[1.35]"
               />
-            )}
+            ) : null}
 
             <div className="absolute bottom-3 left-3 right-3 z-20 pointer-events-none bg-black/65 backdrop-blur-sm rounded-md px-2.5 py-1.5">
               <span className="font-mono text-[10px] text-amber-400 uppercase tracking-widest">

@@ -1,6 +1,7 @@
 "use client";
 
 import { REEL_VIDEOS } from "@/config/videoData";
+import { playSwipeHum } from "@/utils/audio";
 
 interface FloatingReelCardsProps {
   activeIndex: number;
@@ -18,7 +19,10 @@ export default function FloatingReelCards({ activeIndex, onSelect }: FloatingRee
           <button
             key={reel.id}
             type="button"
-            onClick={() => onSelect(idx)}
+            onClick={() => {
+              playSwipeHum();
+              onSelect(idx);
+            }}
             className={`group flex items-center gap-2.5 p-1.5 pr-3 rounded-lg border backdrop-blur-md text-left transition-all min-h-[44px] ${
               isActive
                 ? "bg-orange-500/15 border-orange-400 shadow-lg shadow-orange-500/10"

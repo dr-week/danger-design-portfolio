@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { SERVICE_PILLARS } from "@/config/services";
+import { playClickSound } from "@/utils/audio";
 
 export default function ServicesPillars() {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -45,7 +46,10 @@ export default function ServicesPillars() {
                 <div className="mt-5 pt-4 border-t border-border/60">
                   <button
                     type="button"
-                    onClick={() => setOpenId(isOpen ? null : pillar.id)}
+                    onClick={() => {
+                      playClickSound();
+                      setOpenId(isOpen ? null : pillar.id);
+                    }}
                     aria-expanded={isOpen}
                     className="min-h-[44px] w-full flex items-center justify-between font-mono text-xs text-amber-400 uppercase tracking-wider"
                   >
