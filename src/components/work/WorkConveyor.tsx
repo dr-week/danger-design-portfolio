@@ -25,7 +25,7 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
   const velocityRef = useRef(BASE_SPEED);
   const targetVelRef = useRef(BASE_SPEED);
   const hoveredRef = useRef<number | null>(null);
-  const dragRef = useRef<{ active: boolean; lastX: number }>({ active: false, lastX: 0 });
+  const dragRef = useRef({ active: false, lastX: 0, moved: 0 });
   const [activeIdx, setActiveIdx] = useState<number | null>(0);
 
   useEffect(() => {
@@ -66,8 +66,7 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
   }, [ring.length, totalTrack]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "touch") return;
-    dragRef.current = { active: true, lastX: e.clientX };
+    dragRef.current = { active: true, lastX: e.clientX, moved: 0 };
     velocityRef.current = 0;
   };
 
@@ -75,8 +74,15 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
     if (!dragRef.current.active) return;
     const dx = e.clientX - dragRef.current.lastX;
     dragRef.current.lastX = e.clientX;
-    scrollPosRef.current += dx;
-    velocityRef.current = dx * 0.45;
+    dragRef.current.moved += Math.abs(dx);
+    scrollPosRef.current -= dx;
+    velocityRef.current = -dx * 0.45;
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      scrollPosRef.current += e.deltaX;
+    }
   };
 
   const stepBy = (dir: -1 | 1) => {
@@ -91,6 +97,8 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
       onPointerMove={handlePointerMove}
       onPointerUp={() => { dragRef.current.active = false; }}
       onPointerCancel={() => { dragRef.current.active = false; }}
+      onWheel={handleWheel}
+      onClickCapture={(e) => { if (dragRef.current.moved > 8) { e.preventDefault(); e.stopPropagation(); } }}
       className="conveyor-stage"
     >
       <div

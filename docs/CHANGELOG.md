@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **fix(work):** Fixed horizontal swipe/drag direction (`scrollPosRef.current -= dx`), added drag-click suppression, and added horizontal trackpad `onWheel` support in `WorkConveyor.tsx`.
 - **feat(work,ui):** Upgraded Featured Work aesthetic with higher-contrast drafting grid + amber intersection dots, richer `0.26` orange radial spotlight, glassmorphic arrow buttons, and bottom guide pill.
 - **feat(work):** Added architectural dark grid (`.work-bg-grid`) and warm orange radial glow (`.work-bg-glow`) behind Featured Work in `WorkSection.tsx` and `work-conveyor.css`.
 - **fix(work):** Switched `conveyorMath.ts` to power-curve formula (straight big center, curved small ends), removed `IntersectionObserver` gate in `WorkConveyor.tsx` for unconditional `0.7 px/frame` auto-scroll + center highlight, and anchored arrows at `left: 16px` / `right: 16px` (`z-index: 40`).
