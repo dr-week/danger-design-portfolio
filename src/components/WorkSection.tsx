@@ -39,17 +39,17 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
         <div className="space-y-2">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] text-orange-400 uppercase tracking-widest border border-orange-500/30 bg-[#121214] px-3 py-1 rounded-full">
             <AdaptiveText
-              mobile={`★ FEATURED DECK [ 0${visible.length} ]`}
-              desktop={`★ DANGER.LABS // FEATURED DECK // ACTIVE WORK [ 0${visible.length} CARDS ]`}
+              mobile={`SELECTED WORK [ 0${visible.length} ]`}
+              desktop={`SELECTED WORK // ${visible.length} PROJECTS`}
             />
           </span>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white uppercase">
             FEATURED WORK
           </h2>
-          <p className="font-mono text-[11px] text-zinc-500 uppercase tracking-widest">
+          <p className="font-mono text-[11px] text-zinc-400 tracking-wide">
             <AdaptiveText
-              mobile="[ SWIPE DECK • TAP TO VIEW ]"
-              desktop="[ HOVER TO EXPAND • SELECT A CARD TO DEPLOY CASE STUDY ]"
+              mobile="Swipe to browse. Tap a project for details."
+              desktop="Hover a card to preview. Click to open full project details."
             />
           </p>
         </div>

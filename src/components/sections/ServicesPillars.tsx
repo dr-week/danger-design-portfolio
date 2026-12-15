@@ -15,7 +15,7 @@ export default function ServicesPillars() {
       <div className="max-w-6xl mx-auto space-y-6 md:space-y-8">
         <div>
           <span className="font-mono text-xs text-orange-400 uppercase tracking-widest">
-            // CORE CAPABILITIES
+            SERVICES
           </span>
           <h2 className="text-3xl md:text-4xl font-black tracking-tight text-text-primary uppercase mt-1">
             What We Build

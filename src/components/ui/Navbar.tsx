@@ -58,7 +58,7 @@ export default function Navbar() {
               <span className="w-2 h-2 rounded-full bg-brand-gradient animate-pulse" />
             </div>
             <span className="hidden sm:block font-mono text-[9px] text-zinc-500 uppercase tracking-widest">
-              MULTIDISCIPLINARY ENGINE // GOA, INDIA
+              CREATIVE STUDIO // GOA, INDIA
             </span>
           </div>
         </Link>

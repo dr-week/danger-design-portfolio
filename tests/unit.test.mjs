@@ -22,4 +22,32 @@ describe("Portfolio Guardrails", () => {
     const src = fs.readFileSync("src/utils/path.ts", "utf8");
     assert.ok(src.includes("export function withBasePath"));
   });
+
+  it("contains zero banned robotic jargon on landing page components", () => {
+    const files = [
+      "src/components/hero/HeroLeft.tsx",
+      "src/components/ui/Navbar.tsx",
+      "src/components/hud/ViewportFrame.tsx",
+      "src/components/hud/BottomTicker.tsx",
+      "src/components/WorkSection.tsx",
+      "src/components/sections/ContactFields.tsx",
+      "src/components/ui/InstagramConnectCard.tsx",
+    ];
+    const banned = [
+      "SYSTEM RUNNING",
+      "PIPELINE 60FPS",
+      "VOLUME CONTROLS: SYNCED",
+      "DEPLOY CASE STUDY",
+      "DIRECT TRANSMISSION",
+      "TRANSMIT PROJECT BRIEF",
+      "CREATIVE ENGINE",
+      "STABLE BUILD",
+    ];
+    for (const file of files) {
+      const content = fs.readFileSync(file, "utf8");
+      for (const phrase of banned) {
+        assert.ok(!content.includes(phrase), `Banned jargon "${phrase}" found in ${file}`);
+      }
+    }
+  });
 });

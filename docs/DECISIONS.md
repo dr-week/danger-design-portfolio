@@ -7,3 +7,7 @@
 ## ADR-002: Strict 150-LOC Modular Cap
 - **Decision:** Every source file must be ≤ 150 LOC with single responsibility, refactored incrementally via the Strangler Fig pattern.
 - **Reason:** Keeps components maintainable, prevents context bloat, and ensures zero regressions on the live site.
+
+## ADR-003: Human-First Copy & Zero Robotic Jargon
+- **Decision:** Ban all fake telemetry, robotic jargon, and developer-speak from client-facing UI; enforce via `tests/unit.test.mjs` and `AGENTS.md`.
+- **Reason:** Visitors and clients must immediately understand services, work, and contact actions without confusing sci-fi/system filler text.

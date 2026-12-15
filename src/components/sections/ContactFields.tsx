@@ -81,7 +81,7 @@ export default function ContactFields({
         data-cursor-hover
         className="w-full min-h-[48px] font-mono bg-brand-gradient text-black px-8 py-3.5 text-xs font-black uppercase tracking-widest disabled:opacity-50 cursor-pointer shadow-xl rounded-md flex items-center justify-center gap-2"
       >
-        <span>{status === "sending" ? "TRANSMITTING BRIEF..." : "TRANSMIT PROJECT BRIEF"}</span>
+        <span>{status === "sending" ? "Sending..." : "Send Message"}</span>
         <span>→</span>
       </button>
 

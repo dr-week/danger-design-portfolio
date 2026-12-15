@@ -31,7 +31,7 @@ export default function InstagramConnectCard() {
       <div className="md:col-span-8 flex flex-col justify-between space-y-4 text-center md:text-left">
         <div>
           <span className="font-mono text-xs text-amber-400 uppercase tracking-widest">
-            // DIRECT TRANSMISSION &amp; SOCIAL
+            CONNECT &amp; FOLLOW
           </span>
           <h3 className="text-lg md:text-xl font-bold text-text-primary mt-1">
             Follow @danger.labs or Connect Directly

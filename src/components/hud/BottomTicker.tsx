@@ -11,7 +11,7 @@ export default function BottomTicker() {
           href="#archive"
           className="min-h-[34px] inline-flex items-center gap-2 px-5 py-1.5 rounded-t-lg bg-[#09090B] border border-b-0 border-zinc-800 hover:border-orange-400/60 font-mono text-[10px] text-zinc-300 hover:text-orange-400 uppercase tracking-widest transition-colors"
         >
-          <span>SWIPE OR SCROLL TO ENTER THE LAB</span>
+          <span>SCROLL TO VIEW WORK</span>
           <ChevronDown className="w-3.5 h-3.5 text-orange-400 animate-bounce" />
         </a>
       </div>
@@ -21,12 +21,12 @@ export default function BottomTicker() {
         <div className="flex items-center gap-2 font-mono text-[10px] text-zinc-400 uppercase tracking-widest truncate">
           <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0" />
           <span className="truncate">
-            RECENT WORK • 3D &amp; MOTION • BRAND IDENTITY • MOTION DIRECTION • CAR CGI • AI AUTOMATION • GOA, INDIA
+            3D &amp; MOTION • BRAND IDENTITY • VIDEO EDITING • AI AUTOMATION • GOA, INDIA
           </span>
         </div>
 
         <div className="hidden md:block font-mono text-[10px] text-zinc-500 uppercase tracking-widest shrink-0">
-          STABLE BUILD v2.4 // <span className="text-orange-400">60 FPS</span>
+          DANGER.LABS // <span className="text-orange-400">GOA, INDIA</span>
         </div>
       </div>
     </div>

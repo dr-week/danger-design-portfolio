@@ -13,11 +13,6 @@ export default function ViewportFrame() {
         }}
       />
 
-      {/* Faint Top-Center Label */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.28em] text-zinc-600 uppercase">
-        DANGER.LABS // CREATIVE ENGINE // GOA
-      </div>
-
       {/* Corner Viewfinder Brackets */}
       <span className="absolute top-20 left-5 w-5 h-5 border-t border-l border-zinc-700" />
       <span className="absolute top-20 right-5 w-5 h-5 border-t border-r border-zinc-700" />
