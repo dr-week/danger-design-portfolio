@@ -45,7 +45,10 @@ export default function WorkDeck({ hand, canDeal, onPop }: WorkDeckProps) {
     let bestIdx = 0;
     let bestDist = Infinity;
     cards.forEach((card, idx) => {
-      const dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const dist = Math.abs(cardCenter - center);
+      const norm = Math.max(-1, Math.min(1, (cardCenter - center) / (container.clientWidth || 1)));
+      card.style.setProperty("--parallax-x", `${(norm * -18).toFixed(1)}px`);
       if (dist < bestDist) {
         bestDist = dist;
         bestIdx = idx;
