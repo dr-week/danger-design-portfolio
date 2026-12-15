@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { portfolioItems, type PortfolioItem } from "@/config/portfolio";
+import { CARD_POOL, type CardPoolItem } from "@/data/cardPool";
+import { dealInitialHand, popRandomCard } from "@/utils/cardDealer";
 import WorkDeck from "@/components/work/WorkDeck";
 import AdaptiveText from "@/components/ui/AdaptiveText";
-import { matchesCategory, shuffleProjects } from "@/utils/deckUtils";
 import { playClickSound } from "@/utils/audio";
 import "@/components/work/work-deck.css";
 
@@ -12,33 +12,27 @@ interface WorkSectionProps {
   domainId?: "spatial" | "culture" | "systems";
 }
 
-const FILTERS = [
-  "ALL",
-  "PACKAGING",
-  "CAMPAIGN",
-  "EDITORIAL",
-  "IDENTITY & UI",
-  "3D & MOTION",
-] as const;
+const FILTERS = ["ALL", "BRANDING", "CAMPAIGNS", "PRINT", "AI AUTOMATION"] as const;
 
 export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
   const [activeCategory, setActiveCategory] = useState<(typeof FILTERS)[number]>("ALL");
-  const [shuffled, setShuffled] = useState<PortfolioItem[]>(portfolioItems);
-  const [rotationIdx, setRotationIdx] = useState(0);
+  const pool =
+    activeCategory === "ALL"
+      ? CARD_POOL
+      : CARD_POOL.filter((item) => item.category === activeCategory);
+
+  const [hand, setHand] = useState<CardPoolItem[]>(() => CARD_POOL.slice(0, 4));
 
   useEffect(() => {
-    setShuffled(shuffleProjects(portfolioItems));
-  }, []);
+    setHand(dealInitialHand(pool, 4));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeCategory]);
 
-  const filtered = shuffled.filter((item) => matchesCategory(item, activeCategory));
-  const visibleCount = filtered.length;
-
-  const handleRotate = useCallback(
-    (dir: number) => {
-      if (visibleCount <= 1) return;
-      setRotationIdx((prev) => (prev + dir + visibleCount) % visibleCount);
+  const handlePop = useCallback(
+    (direction: "left" | "right") => {
+      setHand((prev) => popRandomCard(prev, pool, direction));
     },
-    [visibleCount]
+    [pool]
   );
 
   return (
@@ -50,8 +44,8 @@ export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
         <div className="space-y-2">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] text-orange-400 uppercase tracking-widest border border-orange-500/30 bg-[#121214] px-3 py-1 rounded-full">
             <AdaptiveText
-              mobile={`SELECTED WORK [ ${String(visibleCount).padStart(2, "0")} ]`}
-              desktop={`SELECTED WORK // ${visibleCount} PROJECTS`}
+              mobile={`SELECTED WORK [ ${String(pool.length).padStart(2, "0")} ]`}
+              desktop={`SELECTED WORK // ${pool.length} PROJECTS`}
             />
           </span>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white uppercase">
@@ -59,8 +53,8 @@ export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
           </h2>
           <p className="font-mono text-[11px] text-zinc-400 tracking-wide">
             <AdaptiveText
-              mobile="Swipe or tap arrows. Tap any card to view all work."
-              desktop="Hover edges to cycle the deck. Click any card to open the full archive."
+              mobile="Tap arrows to deal. Tap any card to view all work."
+              desktop="Hover outer cards to deal new work. Click any card to open the full archive."
             />
           </p>
         </div>
@@ -73,7 +67,6 @@ export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
               onClick={() => {
                 playClickSound();
                 setActiveCategory(f);
-                setRotationIdx(0);
               }}
               className={`min-h-[36px] px-3.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider border transition-colors ${
                 activeCategory === f
@@ -86,7 +79,7 @@ export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
           ))}
         </div>
 
-        <WorkDeck items={filtered} rotationIdx={rotationIdx} onRotate={handleRotate} />
+        <WorkDeck hand={hand} canDeal={pool.length > hand.length} onPop={handlePop} />
       </div>
     </section>
   );

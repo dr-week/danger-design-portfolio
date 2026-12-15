@@ -12,7 +12,7 @@
 - Extracted `public/logo.png` (transparent background) and wired into `Navbar.tsx`.
 - Extracted Dishant Naik's CV PDF into `src/config/profile.ts` and `src/config/socials.ts`.
 - Upgraded Hero 3D Phone Mockup with persistent `YT.Player`, random initial/auto-advance reels, and 3-slot scroll-fade reel dock.
-- Upgraded Featured Work to a shuffled circular 4-card fan (`WorkDeck.tsx`) with normalized category filters (`deckUtils.ts`) and dedicated `/work` archive page (`WorkArchiveGrid.tsx`).
+- Upgraded Featured Work to a Random Edge-Pop Card Deck (`src/data/cardPool.ts`, `src/utils/cardDealer.ts`, `WorkDeck.tsx`) with zero-duplicate dealing, 600ms edge-card hover pop, `BRANDING`/`CAMPAIGNS`/`PRINT`/`AI AUTOMATION` filters, and dedicated `/work` archive page (`WorkArchiveGrid.tsx`).
 
 ## In-Progress / Next Step
 - **Status:** Clean & deployed on `main`; all source files strictly `<= 150` LOC.
