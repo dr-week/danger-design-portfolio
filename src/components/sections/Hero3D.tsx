@@ -1,19 +1,31 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import AsciiMatrixBackground from "@/components/ui/AsciiMatrixBackground";
 import PhoneMockup from "@/components/ui/PhoneMockup";
 import { withBasePath } from "@/utils/path";
 
 export default function Hero3D() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const yText = useTransform(scrollYProgress, [0, 1], [0, 24]);
+  const yPhone = useTransform(scrollYProgress, [0, 1], [0, -40]);
+
   return (
-    <section className="relative w-full flex items-center fluid-container pt-20 pb-10 lg:min-h-[85vh] overflow-hidden bg-bg">
+    <section
+      ref={sectionRef}
+      className="relative w-full flex flex-col justify-center fluid-container pt-20 pb-14 lg:min-h-[90vh] overflow-hidden bg-bg"
+    >
       <AsciiMatrixBackground color="#f59e0b" opacity={0.12} fontSize={12} interactive />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left: Compact Brand & 1-Line Services */}
-        <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
+        <motion.div style={{ y: yText }} className="lg:col-span-6 space-y-4 text-center lg:text-left">
           <div className="inline-flex items-center gap-2 border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-mono text-amber-400 uppercase tracking-widest rounded-md">
             <img
               src={withBasePath("/logo.png")}
@@ -49,13 +61,23 @@ export default function Hero3D() {
               View Work
             </Link>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Right: 3D Vertical 9:16 iPhone Mockup */}
-        <div className="lg:col-span-6 flex justify-center items-center relative">
+        <motion.div style={{ y: yPhone }} className="lg:col-span-6 flex justify-center items-center relative">
           <div className="absolute inset-0 rounded-full scale-110 pointer-events-none glow-brand-orange" />
           <PhoneMockup />
-        </div>
+        </motion.div>
+      </div>
+
+      {/* Animated Bottom Swipe / Scroll Indicator */}
+      <div className="relative z-10 mt-8 flex justify-center">
+        <a
+          href="#archive"
+          className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/80 border border-border/80 hover:border-amber-400 font-mono text-[11px] text-zinc-300 hover:text-amber-400 uppercase tracking-widest transition-colors"
+        >
+          <span>Swipe / Scroll</span>
+          <ChevronDown className="w-4 h-4 animate-bounce text-amber-400" />
+        </a>
       </div>
     </section>
   );
