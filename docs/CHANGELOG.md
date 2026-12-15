@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat(effects):** Added delayed `DigitalFireTrail.tsx` canvas mouse trail (100-particle cap, `0.14` lerp emitter, pixel embers, desktop-only) mounted in `layout.tsx`.
 - **fix(work):** Fixed `WorkConveyor.tsx` initial card positioning on mount (`layoutCards()`), set `min-height: 460px` on `.conveyor-stage` in `work-conveyor.css`, and trimmed `WorkConveyor.tsx` to <= 150 LOC.
 - **feat(work):** Added left/right flank arrow buttons (`< / >`) to `WorkConveyor.tsx` and `work-conveyor.css` with hover-glide acceleration, orange-gradient glow, and single-card click stepping.
 - **feat,fix(work):** Replaced discrete card-popping with a continuous 60fps `requestAnimationFrame` curved wheel conveyor (`WorkConveyor.tsx`, `conveyorMath.ts`, `work-conveyor.css`) featuring off-screen modulo wrapping, edge-hover acceleration, hover braking, and touch-drag momentum.

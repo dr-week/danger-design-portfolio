@@ -6,6 +6,7 @@ import CursorFollower from "@/components/ui/CursorFollower";
 import DesktopCanvasGate from "@/components/ui/DesktopCanvasGate";
 import MobileDesktopNotice from "@/components/ui/MobileDesktopNotice";
 import WelcomeShutter from "@/components/ui/WelcomeShutter";
+import DigitalFireTrail from "@/components/effects/DigitalFireTrail";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 
 const spaceGrotesk = Space_Grotesk({
@@ -44,6 +45,7 @@ export default function RootLayout({
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <WelcomeShutter />
+          <DigitalFireTrail />
           <DesktopCanvasGate />
           <CursorFollower />
           <SmoothScrollProvider>{children}</SmoothScrollProvider>

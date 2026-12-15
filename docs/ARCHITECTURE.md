@@ -11,7 +11,7 @@
 | `src/app/error.tsx` | 30 | OK |
 | `src/app/globals.css` | 132 | OK |
 | `src/app/lab/page.tsx` | 77 | OK |
-| `src/app/layout.tsx` | 55 | OK |
+| `src/app/layout.tsx` | 57 | OK |
 | `src/app/loading.tsx` | 11 | OK |
 | `src/app/news/[slug]/page.tsx` | 85 | OK |
 | `src/app/news/page.tsx` | 71 | OK |
@@ -27,6 +27,7 @@
 | `src/components/cv/CvExperience.tsx` | 30 | OK |
 | `src/components/cv/CvHeader.tsx` | 70 | OK |
 | `src/components/cv/CvSkills.tsx` | 59 | OK |
+| `src/components/effects/DigitalFireTrail.tsx` | 127 | OK |
 | `src/components/Footer.tsx` | 56 | OK |
 | `src/components/Hero.tsx` | 63 | OK |
 | `src/components/hero/FloatingReelCards.tsx` | 66 | OK |
@@ -123,4 +124,4 @@
 | `src/utils/shuffleReels.ts` | 23 | OK |
 | `tests/unit.test.mjs` | 53 | OK |
 
-**Total tracked files:** 116 | **Violations:** 6
+**Total tracked files:** 117 | **Violations:** 6
