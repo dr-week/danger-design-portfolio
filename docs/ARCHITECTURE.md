@@ -87,12 +87,12 @@
 | `src/components/ui/WeatherCanvas.tsx` | 150 | OK |
 | `src/components/ui/WelcomeShutter.tsx` | 67 | OK |
 | `src/components/ui/ZuariTelemetryHUD.tsx` | 44 | OK |
-| `src/components/work/work-conveyor.css` | 82 | OK |
+| `src/components/work/work-conveyor.css` | 100 | OK |
 | `src/components/work/WorkArchiveGrid.tsx` | 98 | OK |
 | `src/components/work/WorkCard.tsx` | 49 | OK |
 | `src/components/work/WorkConveyor.tsx` | 135 | OK |
 | `src/components/work/WorkModal.tsx` | 93 | OK |
-| `src/components/WorkSection.tsx` | 77 | OK |
+| `src/components/WorkSection.tsx` | 80 | OK |
 | `src/config/flags.ts` | 5 | OK |
 | `src/config/liveSites.ts` | 38 | OK |
 | `src/config/portfolio.ts` | 6 | OK |

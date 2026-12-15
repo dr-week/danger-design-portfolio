@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat(work):** Added architectural dark grid (`.work-bg-grid`) and warm orange radial glow (`.work-bg-glow`) behind Featured Work in `WorkSection.tsx` and `work-conveyor.css`.
 - **fix(work):** Switched `conveyorMath.ts` to power-curve formula (straight big center, curved small ends), removed `IntersectionObserver` gate in `WorkConveyor.tsx` for unconditional `0.7 px/frame` auto-scroll + center highlight, and anchored arrows at `left: 16px` / `right: 16px` (`z-index: 40`).
 - **fix(work):** Fixed `WorkConveyor.tsx` auto-scroll with default `BASE_SPEED` (`0.65 px/frame`) and ref-only `arrowDirRef`/`isVisibleRef`, and flattened middle of deck (`FLAT_HALF_WIDTH = 320`) in `conveyorMath.ts`.
 - **feat(effects):** Added delayed `DigitalFireTrail.tsx` canvas mouse trail (100-particle cap, `0.14` lerp emitter, pixel embers, desktop-only) mounted in `layout.tsx`.

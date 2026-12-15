@@ -29,9 +29,12 @@ export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
   return (
     <section
       id="archive"
-      className="px-5 md:px-12 lg:px-16 py-12 md:py-24 border-t border-zinc-800/80 bg-[#0A0A0B]"
+      className="relative overflow-hidden px-5 md:px-12 lg:px-16 py-12 md:py-24 border-t border-zinc-800/80 bg-[#0A0A0B]"
     >
-      <div className="max-w-7xl mx-auto space-y-5 md:space-y-6">
+      <div className="pointer-events-none absolute inset-0 work-bg-grid" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 work-bg-glow" aria-hidden="true" />
+
+      <div className="relative z-10 max-w-7xl mx-auto space-y-5 md:space-y-6">
         <div className="space-y-2">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] text-orange-400 uppercase tracking-widest border border-orange-500/30 bg-[#121214] px-3 py-1 rounded-full">
             <AdaptiveText
