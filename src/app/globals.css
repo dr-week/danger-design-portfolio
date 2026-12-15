@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/fluid.css";
+@import "../styles/brand.css";
 
 /* ────────── Design Tokens ────────── */
 @theme {

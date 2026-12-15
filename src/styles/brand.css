@@ -1,0 +1,31 @@
+/* Danger Labs — Micro-Modular Orange Gradient Design System */
+:root {
+  --brand-orange-start: #ff6b00;
+  --brand-orange-end: #ff9e00;
+  --brand-gradient: linear-gradient(135deg, #ff6b00 0%, #ff9e00 100%);
+}
+
+.bg-brand-gradient {
+  background: var(--brand-gradient);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.bg-brand-gradient:hover {
+  filter: brightness(1.08);
+}
+
+.text-brand-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-brand-orange {
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 0, 0.2) 0%,
+    rgba(255, 158, 0, 0.06) 45%,
+    rgba(255, 107, 0, 0) 70%
+  );
+}

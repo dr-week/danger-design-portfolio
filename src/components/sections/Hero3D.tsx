@@ -26,7 +26,7 @@ export default function Hero3D() {
           </div>
 
           <h1 className="fluid-h1 font-black tracking-tight text-text-primary uppercase">
-            Motion, Brand &amp; <span className="text-amber-400">AI Systems</span>
+            Motion, Brand &amp; <span className="text-brand-gradient">AI Systems</span>
           </h1>
 
           <p className="font-mono fluid-body text-zinc-300 max-w-md mx-auto lg:mx-0">
@@ -36,7 +36,7 @@ export default function Hero3D() {
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
             <a
               href="#contact"
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-mono text-xs font-bold uppercase tracking-wider rounded-md transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-brand-gradient text-black font-mono text-xs font-bold uppercase tracking-wider rounded-md"
             >
               Start a Project
               <ArrowUpRight className="w-4 h-4" />

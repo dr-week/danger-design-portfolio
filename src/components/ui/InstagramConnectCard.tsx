@@ -46,7 +46,7 @@ export default function InstagramConnectCard() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-mono text-xs font-bold uppercase tracking-wider rounded-md transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-gradient text-black font-mono text-xs font-bold uppercase tracking-wider rounded-md"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />

@@ -79,7 +79,7 @@ export default function ContactFields({
         type="submit"
         disabled={status === "sending"}
         data-cursor-hover
-        className="w-full min-h-[48px] font-mono bg-amber-400 text-black px-8 py-3.5 text-xs font-black uppercase tracking-widest hover:bg-amber-300 transition-all disabled:opacity-50 cursor-pointer shadow-xl rounded-md flex items-center justify-center gap-2"
+        className="w-full min-h-[48px] font-mono bg-brand-gradient text-black px-8 py-3.5 text-xs font-black uppercase tracking-widest disabled:opacity-50 cursor-pointer shadow-xl rounded-md flex items-center justify-center gap-2"
       >
         <span>{status === "sending" ? "TRANSMITTING BRIEF..." : "TRANSMIT PROJECT BRIEF"}</span>
         <span>→</span>
