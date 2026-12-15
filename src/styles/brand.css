@@ -29,3 +29,22 @@
     rgba(255, 107, 0, 0) 70%
   );
 }
+
+@keyframes logo3d-float {
+  0%, 100% {
+    transform: perspective(600px) rotateY(-12deg) rotateX(6deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(600px) rotateY(12deg) rotateX(-4deg) translateY(-3px);
+  }
+}
+
+.logo-3d {
+  animation: logo3d-float 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.45));
+  transition: transform 0.3s ease;
+}
+
+.logo-3d:hover {
+  transform: perspective(600px) rotateY(18deg) scale(1.12);
+}

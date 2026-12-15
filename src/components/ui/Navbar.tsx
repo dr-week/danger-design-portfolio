@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Volume2, VolumeX, Menu, X, ArrowUpRight } from "lucide-react";
 import { toggleSFX, playClickSound } from "@/utils/audio";
-import { withBasePath } from "@/utils/path";
+import BrandLogo3D from "./BrandLogo3D";
 import MobileMenu from "./MobileMenu";
 
 const NAV_LINKS = [
@@ -45,13 +45,7 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 w-full z-50 bg-[#09090B]/85 backdrop-blur-md border-b border-zinc-800/80">
       <div className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
         <Link href="/" onClick={playClickSound} className="flex items-center gap-2.5 shrink-0">
-          <img
-            src={withBasePath("/logo.png")}
-            alt="Danger Labs"
-            width={26}
-            height={26}
-            className="w-6 h-6 object-contain"
-          />
+          <BrandLogo3D size={30} />
           <div>
             <div className="flex items-center gap-1.5 font-black text-sm tracking-tight text-zinc-100 uppercase">
               <span>DANGER.LABS //</span>

@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import AdaptiveText from "@/components/ui/AdaptiveText";
+import BrandLogo3D from "@/components/ui/BrandLogo3D";
 
 const PILLS = ["3D & MOTION", "BRAND DESIGN", "VFX & CGI", "WEB & AI SYSTEMS"];
 
 export default function HeroLeft() {
   return (
     <div className="space-y-4 md:space-y-5 text-center lg:text-left">
-      <div className="inline-flex items-center gap-2 border border-orange-500/30 bg-[#111114]/90 px-3 py-1 text-[10px] font-mono text-zinc-300 uppercase tracking-widest rounded-full">
-        <span className="text-orange-400">★</span>
+      <div className="inline-flex items-center gap-2.5 border border-orange-500/30 bg-[#111114]/90 px-3.5 py-1.5 text-[10px] font-mono text-zinc-300 uppercase tracking-widest rounded-full">
+        <BrandLogo3D size={22} />
         <AdaptiveText
           mobile="DANGER.LABS // GOA"
           desktop="DANGER.LABS // CREATIVE STUDIO // GOA, INDIA"
