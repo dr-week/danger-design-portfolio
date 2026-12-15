@@ -5,17 +5,25 @@ import { ArrowUpRight } from "lucide-react";
 import AdaptiveText from "@/components/ui/AdaptiveText";
 import BrandLogo3D from "@/components/ui/BrandLogo3D";
 
+import { playClickSound } from "@/utils/audio";
+
 const PILLS = ["3D & MOTION", "BRAND DESIGN", "VFX & CGI", "WEB & AI SYSTEMS"];
 
 export default function HeroLeft() {
   return (
     <div className="space-y-4 md:space-y-5 text-center lg:text-left">
-      <div className="inline-flex items-center gap-2.5 border border-orange-500/30 bg-[#111114]/90 px-3.5 py-1.5 text-[10px] font-mono text-zinc-300 uppercase tracking-widest rounded-full">
-        <BrandLogo3D size={22} />
-        <AdaptiveText
-          mobile="DANGER.LABS // GOA"
-          desktop="DANGER.LABS // CREATIVE STUDIO // GOA, INDIA"
-        />
+      {/* Prominent 3D Animated Brand Emblem */}
+      <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+        <div className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-[#111114]/90 border border-orange-500/35 shadow-lg shadow-orange-500/15">
+          <div className="absolute inset-0 rounded-2xl glow-brand-orange pointer-events-none" />
+          <BrandLogo3D size={48} className="relative z-10 w-11 h-11 md:w-12 md:h-12" />
+        </div>
+        <div className="inline-flex items-center gap-2 border border-orange-500/30 bg-[#111114]/90 px-3.5 py-1.5 text-[10px] font-mono text-zinc-300 uppercase tracking-widest rounded-full">
+          <AdaptiveText
+            mobile="DANGER.LABS // GOA"
+            desktop="DANGER.LABS // CREATIVE STUDIO // GOA, INDIA"
+          />
+        </div>
       </div>
 
       <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-black tracking-tight text-white uppercase leading-[0.98]">
@@ -44,6 +52,7 @@ export default function HeroLeft() {
       <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
         <a
           href="#contact"
+          onClick={playClickSound}
           className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 bg-brand-gradient text-black font-mono text-xs font-black uppercase tracking-wider rounded-md shadow-lg shadow-orange-500/20"
         >
           <span>Start a Project</span>
@@ -52,6 +61,7 @@ export default function HeroLeft() {
 
         <Link
           href="#archive"
+          onClick={playClickSound}
           className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 bg-[#111114]/80 backdrop-blur-md border border-zinc-700 hover:border-orange-400 text-zinc-100 font-mono text-xs font-bold uppercase tracking-wider rounded-md transition-colors"
         >
           View Work

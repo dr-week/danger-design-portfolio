@@ -1,7 +1,8 @@
 # Changelog
 
 ## 2026-12-14
-- **feat,perf(video,audio):** Added zero-lag native HTML5 `<video>` playback (`localSrc: /videos/reel-01.mp4`) in `PhoneMockup.tsx` & `videoData.ts`, and refined `audio.ts` (113 LOC) with soothing sine-based click, swipe, and card-select SFX wired across all buttons and cards.
+- **feat(hero,logo):** Elevated `BrandLogo3D` into a prominent `48px` 3D animated emblem badge above the Hero headline in `HeroLeft.tsx` (71 LOC) with orange-gradient halo and soothing CTA click SFX.
+- **feat,perf(video,audio):** Added zero-lag native HTML5 `<video>` playback (`localSrc: /videos/reel-01.mp4`) in `PhoneMockup.tsx` (145 LOC), `PhoneScreen.tsx` (62 LOC), `PhoneControls.tsx` (56 LOC), & `videoData.ts`, and refined `audio.ts` (119 LOC) with soothing sine-based click, swipe, and card-select SFX.
 - **feat(work,projects):** Added `LiveProductsSection.tsx` (63 LOC) + `src/config/liveSites.ts` (40 LOC) linking real `dr-week` GitHub Pages sites (`Zuari Framework`, `Goa Exam Prep`, `RETRO-MIX`, `Agent-DCODE`) and added mobile center-snap active detection to `WorkSection.tsx` (115 LOC).
 - **feat(brand,logo):** Recolored `public/logo.png` flame to Danger Labs Orange Gradient (`#FF4D00` → `#FFA000`) with crisp white skull on 100% transparent background; created `BrandLogo3D.tsx` (18 LOC) with 3D perspective float animation in `brand.css` and replaced the Hero `★` star and Navbar icon.
 - **fix,perf(scroll):** Flipped scroll-velocity skew direction (`[4.5, -4.5]`) in `KineticSkewWrapper.tsx` (60 LOC) with smoother spring physics on desktop and disabled skew/audio on Android touch devices (`pointer: coarse`) to eliminate swipe jitter.
