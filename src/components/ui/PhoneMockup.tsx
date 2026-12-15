@@ -7,8 +7,22 @@ import "./phone-mockup.css";
 
 const getRandomDelay = () => 12000 + Math.floor(Math.random() * 8001);
 
-export default function PhoneMockup() {
-  const [index, setIndex] = useState(0);
+interface PhoneMockupProps {
+  activeIndex?: number;
+  onSelectIndex?: (index: number) => void;
+}
+
+export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupProps) {
+  const [internalIndex, setInternalIndex] = useState(0);
+  const index = activeIndex ?? internalIndex;
+  const setIndex = useCallback(
+    (updater: number | ((prev: number) => number)) => {
+      const next = typeof updater === "function" ? updater(index) : updater;
+      if (onSelectIndex) onSelectIndex(next);
+      else setInternalIndex(next);
+    },
+    [index, onSelectIndex]
+  );
   const [isMuted, setIsMuted] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -138,9 +152,12 @@ export default function PhoneMockup() {
         <button type="button" onClick={toggleMute} aria-label={isMuted ? "Unmute video" : "Mute video"} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-amber-500/50 hover:border-amber-400 text-amber-400 transition-colors">
           {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
         </button>
-        <button type="button" onClick={goNext} aria-label="Swipe down (next reel)" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-border hover:border-amber-400 text-zinc-200 hover:text-amber-400 transition-colors">
+        <button type="button" onClick={goNext} aria-label="Swipe down (next reel)" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-border hover:border-orange-400 text-zinc-200 hover:text-orange-400 transition-colors">
           <ChevronDown className="w-5 h-5" />
         </button>
+        <span className="font-mono text-[10px] text-orange-400 bg-surface/90 border border-orange-500/30 px-2 py-1 rounded-full">
+          0{index + 1}/0{REEL_VIDEOS.length}
+        </span>
       </div>
     </div>
   );

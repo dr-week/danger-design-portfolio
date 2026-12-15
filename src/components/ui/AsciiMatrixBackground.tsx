@@ -96,13 +96,21 @@ export default function AsciiMatrixBackground({
   }, [color, opacity, fontSize, interactive]);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden">
+    <div
+      className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
+      style={{
+        WebkitMaskImage:
+          "radial-gradient(ellipse 80% 75% at 72% 55%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.08) 100%)",
+        maskImage:
+          "radial-gradient(ellipse 80% 75% at 72% 55%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.08) 100%)",
+      }}
+    >
       <canvas ref={canvasRef} style={{ opacity }} className="w-full h-full" />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 30% 50%, rgba(14,14,17,0.88) 0%, rgba(14,14,17,0.45) 55%, rgba(14,14,17,0.85) 100%)",
+            "radial-gradient(circle at 28% 50%, rgba(14,14,17,0.86) 0%, rgba(14,14,17,0.4) 55%, rgba(14,14,17,0.85) 100%)",
         }}
       />
     </div>
