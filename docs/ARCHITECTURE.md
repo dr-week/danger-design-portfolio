@@ -86,10 +86,10 @@
 | `src/components/ui/WeatherCanvas.tsx` | 150 | OK |
 | `src/components/ui/WelcomeShutter.tsx` | 67 | OK |
 | `src/components/ui/ZuariTelemetryHUD.tsx` | 44 | OK |
-| `src/components/work/work-conveyor.css` | 50 | OK |
+| `src/components/work/work-conveyor.css` | 82 | OK |
 | `src/components/work/WorkArchiveGrid.tsx` | 98 | OK |
 | `src/components/work/WorkCard.tsx` | 49 | OK |
-| `src/components/work/WorkConveyor.tsx` | 131 | OK |
+| `src/components/work/WorkConveyor.tsx` | 153 | OVER 150 |
 | `src/components/work/WorkModal.tsx` | 93 | OK |
 | `src/components/WorkSection.tsx` | 77 | OK |
 | `src/config/flags.ts` | 5 | OK |
@@ -123,4 +123,4 @@
 | `src/utils/shuffleReels.ts` | 23 | OK |
 | `tests/unit.test.mjs` | 53 | OK |
 
-**Total tracked files:** 116 | **Violations:** 5
+**Total tracked files:** 116 | **Violations:** 6

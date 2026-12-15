@@ -48,3 +48,35 @@
     width: clamp(195px, 56vw, 230px);
   }
 }
+
+.conveyor-arrow-zone {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 72px;
+  height: 140px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conveyor-arrow-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: rgba(18, 18, 20, 0.92);
+  border: 1px solid #27272a;
+  color: #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.conveyor-arrow-zone:hover .conveyor-arrow-btn {
+  border-color: #ff6b00;
+  color: #ff9500;
+  transform: scale(1.06);
+  box-shadow: 0 0 24px rgba(255, 107, 0, 0.45);
+}

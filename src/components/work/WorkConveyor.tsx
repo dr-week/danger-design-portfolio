@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { CardPoolItem } from "@/data/cardPool";
 import {
   getEdgeVelocity,
@@ -8,6 +9,7 @@ import {
   padConveyorPool,
   wrapRelative,
 } from "@/utils/conveyorMath";
+import { playClickSound, playSwipeHum } from "@/utils/audio";
 import WorkCard from "./WorkCard";
 import "./work-conveyor.css";
 
@@ -77,8 +79,7 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia("(pointer: coarse)").matches || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
-    const normX = (e.clientX - rect.left) / rect.width;
-    targetVelRef.current = getEdgeVelocity(normX, 3.5);
+    targetVelRef.current = getEdgeVelocity((e.clientX - rect.left) / rect.width, 3.5);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -95,8 +96,9 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
     targetVelRef.current = -dx * 0.45;
   };
 
-  const handlePointerUp = () => {
-    dragRef.current.active = false;
+  const stepBy = (dir: -1 | 1) => {
+    playClickSound();
+    scrollPosRef.current += dir * CARD_SPACING;
   };
 
   return (
@@ -106,10 +108,30 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
       onMouseLeave={() => { targetVelRef.current = 0; }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
+      onPointerUp={() => { dragRef.current.active = false; }}
+      onPointerCancel={() => { dragRef.current.active = false; }}
       className="conveyor-stage"
     >
+      <div
+        className="conveyor-arrow-zone left-0"
+        onMouseEnter={() => { playSwipeHum(); targetVelRef.current = -3.8; }}
+        onMouseLeave={() => { targetVelRef.current = 0; }}
+      >
+        <button type="button" onClick={() => stepBy(-1)} aria-label="Rotate deck left" className="conveyor-arrow-btn">
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+      </div>
+
+      <div
+        className="conveyor-arrow-zone right-0"
+        onMouseEnter={() => { playSwipeHum(); targetVelRef.current = 3.8; }}
+        onMouseLeave={() => { targetVelRef.current = 0; }}
+      >
+        <button type="button" onClick={() => stepBy(1)} aria-label="Rotate deck right" className="conveyor-arrow-btn">
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      </div>
+
       {ring.map((item, idx) => (
         <div
           key={item.ringKey}

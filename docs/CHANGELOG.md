@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat(work):** Added left/right flank arrow buttons (`< / >`) to `WorkConveyor.tsx` and `work-conveyor.css` with hover-glide acceleration, orange-gradient glow, and single-card click stepping.
 - **feat,fix(work):** Replaced discrete card-popping with a continuous 60fps `requestAnimationFrame` curved wheel conveyor (`WorkConveyor.tsx`, `conveyorMath.ts`, `work-conveyor.css`) featuring off-screen modulo wrapping, edge-hover acceleration, hover braking, and touch-drag momentum.
 - **feat(ui):** Added conceptual split-door `WelcomeShutter.tsx` opening animation on first visit, mounted in `layout.tsx`.
 - **feat(hero):** Added `HeroHeadline.tsx` with a 5–8s randomized animated headline slideshow wired into `HeroLeft.tsx`.
