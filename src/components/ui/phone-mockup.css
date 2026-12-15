@@ -15,9 +15,9 @@
   --rx: 5deg;
   --ry: -15deg;
   position: relative;
-  width: 270px;
-  padding: 10px;
-  border-radius: 2.35rem;
+  width: 220px;
+  padding: 7px;
+  border-radius: 2.15rem;
   background: linear-gradient(145deg, #2b2b30, #111114 60%, #1f1f24);
   border: 1.5px solid rgba(255, 255, 255, 0.16);
   transform-style: preserve-3d;
@@ -90,7 +90,7 @@
 
 @media (max-width: 768px) {
   .iphone-chassis {
-    width: 230px;
+    width: 195px;
     transform: rotateX(4deg) rotateY(-10deg);
     transition: none;
   }

@@ -5,7 +5,7 @@ import { ChevronUp, ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { REEL_VIDEOS } from "@/config/videoData";
 import "./phone-mockup.css";
 
-const AUTO_SCROLL_MS = 5000;
+const getRandomDelay = () => 12000 + Math.floor(Math.random() * 8001);
 
 export default function PhoneMockup() {
   const [index, setIndex] = useState(0);
@@ -50,8 +50,8 @@ export default function PhoneMockup() {
 
   useEffect(() => {
     if (!isVisible) return;
-    const timer = setInterval(goNext, AUTO_SCROLL_MS);
-    return () => clearInterval(timer);
+    const timer = setTimeout(goNext, getRandomDelay());
+    return () => clearTimeout(timer);
   }, [index, isVisible, goNext]);
 
   const toggleMute = () => {
