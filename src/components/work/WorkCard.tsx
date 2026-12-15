@@ -56,24 +56,18 @@ export default function WorkCard({
           className="w-full h-full object-cover"
         />
         <span className="absolute top-2.5 right-2.5 font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded bg-black/75 border border-zinc-700 text-zinc-200">
-          {item.techStack[0]}
+          {item.tag}
         </span>
       </div>
 
       <div className="p-3.5 bg-[#121214] border-t border-zinc-800/80 space-y-2">
-        {isActive && (
-          <div className="font-mono text-[9px] text-orange-400 uppercase tracking-widest truncate">
-            {item.techStack.slice(0, 3).join(" • ")}
-          </div>
-        )}
         <h3 className="text-sm font-bold text-zinc-100 truncate">{item.title}</h3>
-        {isActive ? (
+        <p className="font-mono text-[10px] text-zinc-400 truncate">{item.description}</p>
+        {isActive && (
           <div className="w-full py-2 px-3 rounded bg-brand-gradient text-black font-mono text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5">
-            <span>VIEW CASE STUDY</span>
+            <span>VIEW DETAILS</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </div>
-        ) : (
-          <p className="font-mono text-[10px] text-zinc-500 truncate">{item.category}</p>
         )}
       </div>
     </article>

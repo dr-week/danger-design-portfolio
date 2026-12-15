@@ -12,7 +12,7 @@ interface WorkSectionProps {
   domainId?: "spatial" | "culture" | "systems";
 }
 
-const FILTERS = ["ALL", "BRANDING", "CAMPAIGNS", "PRINT", "AI AUTOMATION"] as const;
+const FILTERS = ["ALL", "PACKAGING", "CAMPAIGN", "EDITORIAL", "IDENTITY & UI"] as const;
 
 export default function WorkSection({ domainId }: WorkSectionProps) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("ALL");
@@ -23,9 +23,7 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
   const items =
     filter === "ALL"
       ? baseItems
-      : baseItems.filter((item) =>
-          item.techStack.some((t) => t.toUpperCase().includes(filter.split(" ")[0]))
-        );
+      : baseItems.filter((item) => item.tag.toUpperCase() === filter);
   const visible = items.length > 0 ? items : baseItems;
 
   const stepModal = (dir: number) => {

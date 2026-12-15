@@ -15,5 +15,6 @@ export interface PortfolioItem {
   aspectRatio: string;
   gridSpan: string;
   techStack: string[];
+  bullets?: string[];
   specs: ProjectSpec;
 }

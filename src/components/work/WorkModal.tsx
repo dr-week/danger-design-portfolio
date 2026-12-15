@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { X, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { PortfolioItem } from "@/config/portfolio";
 
 interface WorkModalProps {
@@ -13,6 +12,7 @@ interface WorkModalProps {
 
 export default function WorkModal({ item, onClose, onPrev, onNext }: WorkModalProps) {
   if (!item) return null;
+  const bullets = item.bullets ?? [item.description];
 
   return (
     <div
@@ -25,12 +25,12 @@ export default function WorkModal({ item, onClose, onPrev, onNext }: WorkModalPr
       >
         <div className="flex items-center justify-between px-5 py-3 border-b border-zinc-800">
           <span className="font-mono text-[10px] text-orange-400 uppercase tracking-widest">
-            {item.category}
+            {item.tag}
           </span>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close case study"
+            aria-label="Close details"
             className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-zinc-400 hover:text-white"
           >
             <X className="w-5 h-5" />
@@ -47,32 +47,44 @@ export default function WorkModal({ item, onClose, onPrev, onNext }: WorkModalPr
 
         <div className="p-5 space-y-3 border-t border-zinc-800">
           <h3 className="text-xl font-black text-white">{item.title}</h3>
-          <p className="font-mono text-xs text-zinc-300 leading-relaxed">{item.description}</p>
-          <div className="flex flex-wrap gap-1.5">
-            {item.techStack.map((t) => (
-              <span key={t} className="font-mono text-[10px] text-zinc-300 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded">
-                {t}
-              </span>
+          <ul className="space-y-1.5 font-mono text-xs text-zinc-300">
+            {bullets.slice(0, 2).map((b) => (
+              <li key={b} className="flex items-start gap-2">
+                <span className="text-orange-400">•</span>
+                <span>{b}</span>
+              </li>
             ))}
-          </div>
+          </ul>
 
           <div className="pt-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <button type="button" onClick={onPrev} aria-label="Previous project" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md bg-zinc-900 border border-zinc-800 hover:border-orange-400 text-zinc-200">
+              <button
+                type="button"
+                onClick={onPrev}
+                aria-label="Previous project"
+                className="min-w-[44px] min-h-[44px] px-3 flex items-center justify-center gap-1 rounded-md bg-zinc-900 border border-zinc-800 hover:border-orange-400 font-mono text-[10px] text-zinc-200 uppercase"
+              >
                 <ChevronLeft className="w-4 h-4" />
+                <span>PREV</span>
               </button>
-              <button type="button" onClick={onNext} aria-label="Next project" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md bg-zinc-900 border border-zinc-800 hover:border-orange-400 text-zinc-200">
+              <button
+                type="button"
+                onClick={onNext}
+                aria-label="Next project"
+                className="min-w-[44px] min-h-[44px] px-3 flex items-center justify-center gap-1 rounded-md bg-zinc-900 border border-zinc-800 hover:border-orange-400 font-mono text-[10px] text-zinc-200 uppercase"
+              >
+                <span>NEXT</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            <Link
-              href={`/work/${item.slug}`}
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-brand-gradient text-black font-mono text-xs font-black uppercase tracking-wider rounded-md"
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[44px] px-5 py-2.5 bg-brand-gradient text-black font-mono text-xs font-black uppercase tracking-wider rounded-md"
             >
-              <span>FULL CASE STUDY</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+              CLOSE
+            </button>
           </div>
         </div>
       </div>
