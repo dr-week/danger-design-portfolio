@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **fix,perf(scroll):** Flipped scroll-velocity skew direction (`[4.5, -4.5]`) in `KineticSkewWrapper.tsx` (60 LOC) with smoother spring physics on desktop and disabled skew/audio on Android touch devices (`pointer: coarse`) to eliminate swipe jitter.
 - **fix,docs(copy,rules):** Removed all robotic jargon and fake telemetry across `HeroLeft.tsx`, `Navbar.tsx`, `ViewportFrame.tsx`, `BottomTicker.tsx`, `WorkSection.tsx`, `ServicesPillars.tsx`, `InstagramConnectCard.tsx`, and `ContactFields.tsx`; added strict Copy & Content Rules to `AGENTS.md`, `ADR-003` to `docs/DECISIONS.md`, and an automated regression test in `tests/unit.test.mjs`.
 - **feat(adaptive):** Added Adaptive Device Experience System (`src/components/ui/AdaptiveText.tsx` 12 LOC, `src/hooks/useDeviceMode.ts` 17 LOC) reducing mobile copy & hiding non-essential desktop telemetry/pills on `< 768px` across `HeroLeft.tsx`, `WorkSection.tsx`, `ContactSection.tsx`, `InstagramConnectCard.tsx`, and `ServicesPillars.tsx`.
 - **feat(hero,work):** Upgraded Hero to HUD-framed Creative Engineering Lab (`Navbar.tsx` 110 LOC, `ViewportFrame.tsx` 36 LOC, `HeroLeft.tsx` 78 LOC, `StageOrnaments.tsx` 57 LOC, `BottomTicker.tsx` 34 LOC, `Hero3D.tsx` 59 LOC) and replaced swipe carousel with Restrained Matte-Dark Featured Work Fanned Card Deck (`WorkSection.tsx` 90 LOC, `WorkCard.tsx` 81 LOC, `WorkModal.tsx` 81 LOC, `work-deck.css` 65 LOC).
