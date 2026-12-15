@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import AdaptiveText from "@/components/ui/AdaptiveText";
 import BrandLogo3D from "@/components/ui/BrandLogo3D";
+import HeroHeadline from "@/components/hero/HeroHeadline";
 
 import { playClickSound } from "@/utils/audio";
 
@@ -26,10 +27,7 @@ export default function HeroLeft() {
         </div>
       </div>
 
-      <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-black tracking-tight text-white uppercase leading-[0.98]">
-        MOTION, BRAND <br className="hidden sm:inline" />
-        <span className="text-brand-gradient">&amp; AI SYSTEMS</span>
-      </h1>
+      <HeroHeadline />
 
       <p className="font-mono text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto lg:mx-0 leading-relaxed">
         <AdaptiveText

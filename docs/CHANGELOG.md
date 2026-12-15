@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat(hero):** Added `HeroHeadline.tsx` with a 5–8s randomized animated headline slideshow wired into `HeroLeft.tsx`.
 - **feat(hero,audio):** Added `googlevideo.com`/`youtube.com` CDN preconnects in `layout.tsx` for faster muted autoplay and added an `ease-in-out` animated `Make some noise` prompt on the mute button in `PhoneControls.tsx`.
 - **chore(docs):** Added `scripts/sync-docs.mjs` (`npm run sync-docs`) to auto-generate `docs/ARCHITECTURE.md` module registry, enforce the 150-LOC cap, and append `CHANGELOG.md` entries.
 - **feat(work,mobile):** Added 4 December 2026 Google Drive portfolio images (`public/portfolio/dec-01..04.webp`, `< 65KB` each) to `CARD_POOL` (`cardPool.ts`) and implemented touch-screen horizontal parallax scroll (`--parallax-x` in `WorkDeck.tsx` + `work-deck.css`).

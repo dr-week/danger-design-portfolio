@@ -30,7 +30,8 @@
 | `src/components/Footer.tsx` | 56 | OK |
 | `src/components/Hero.tsx` | 63 | OK |
 | `src/components/hero/FloatingReelCards.tsx` | 66 | OK |
-| `src/components/hero/HeroLeft.tsx` | 72 | OK |
+| `src/components/hero/HeroHeadline.tsx` | 49 | OK |
+| `src/components/hero/HeroLeft.tsx` | 70 | OK |
 | `src/components/hero/reel-dock.css` | 65 | OK |
 | `src/components/hero/StageOrnaments.tsx` | 57 | OK |
 | `src/components/hud/BottomTicker.tsx` | 34 | OK |
@@ -120,4 +121,4 @@
 | `src/utils/shuffleReels.ts` | 23 | OK |
 | `tests/unit.test.mjs` | 53 | OK |
 
-**Total tracked files:** 113 | **Violations:** 5
+**Total tracked files:** 114 | **Violations:** 5
