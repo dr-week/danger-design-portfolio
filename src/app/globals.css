@@ -23,23 +23,23 @@
 }
 
 :root {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --border: #e5e5e5;
-  --text-primary: #171717;
-  --text-secondary: #737373;
-  --accent: #6c5ce7;
-  --accent-muted: rgba(108, 92, 231, 0.15);
+  --bg: #0e0e11;
+  --surface: #16171b;
+  --border: #262830;
+  --text-primary: #f3efe4;
+  --text-secondary: #a1a1aa;
+  --accent: #f59e0b;
+  --accent-muted: rgba(245, 158, 11, 0.16);
 }
 
 .dark {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --border: #1f1f1f;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a0a0a0;
-  --accent: #6c5ce7;
-  --accent-muted: rgba(108, 92, 231, 0.3);
+  --bg: #0e0e11;
+  --surface: #16171b;
+  --border: #262830;
+  --text-primary: #f3efe4;
+  --text-secondary: #a1a1aa;
+  --accent: #f59e0b;
+  --accent-muted: rgba(245, 158, 11, 0.2);
 }
 
 /* ────────── Base Styles ────────── */
