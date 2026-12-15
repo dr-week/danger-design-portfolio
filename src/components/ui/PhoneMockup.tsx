@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { ChevronUp, ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { REEL_VIDEOS } from "@/config/videoData";
 import { withBasePath } from "@/utils/path";
 import { playClickSound, playSwipeHum } from "@/utils/audio";
+import PhoneControls from "./PhoneControls";
 import "./phone-mockup.css";
 
 const getRandomDelay = () => 12000 + Math.floor(Math.random() * 8001);
@@ -168,21 +168,14 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
         </div>
       </div>
 
-      {/* Artistic Side Controls: Horizontal on mobile, Vertical on desktop */}
-      <div className="flex flex-row md:flex-col items-center gap-3 z-20">
-        <button type="button" onClick={goPrev} aria-label="Swipe up (previous reel)" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-border hover:border-amber-400 text-zinc-200 hover:text-amber-400 transition-colors">
-          <ChevronUp className="w-5 h-5" />
-        </button>
-        <button type="button" onClick={toggleMute} aria-label={isMuted ? "Unmute video" : "Mute video"} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-amber-500/50 hover:border-amber-400 text-amber-400 transition-colors">
-          {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-        </button>
-        <button type="button" onClick={goNext} aria-label="Swipe down (next reel)" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-border hover:border-orange-400 text-zinc-200 hover:text-orange-400 transition-colors">
-          <ChevronDown className="w-5 h-5" />
-        </button>
-        <span className="font-mono text-[10px] text-orange-400 bg-surface/90 border border-orange-500/30 px-2 py-1 rounded-full">
-          0{index + 1}/0{REEL_VIDEOS.length}
-        </span>
-      </div>
+      <PhoneControls
+        index={index}
+        total={REEL_VIDEOS.length}
+        isMuted={isMuted}
+        onPrev={goPrev}
+        onNext={goNext}
+        onToggleMute={toggleMute}
+      />
     </div>
   );
 }
