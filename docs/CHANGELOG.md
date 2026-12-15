@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat(hero,video):** Added `getRandomReelIndex` in `videoData.ts` so `Hero3D.tsx` and `PhoneMockup.tsx` load a random YouTube reel on every fresh start/refresh (hydration-safe) and auto-advance to a random non-repeating reel.
 - **perf,feat(hero,video):** Replaced YouTube iframe remounting with a single persistent `YT.Player` hook (`useYoutubePlayer.ts`) using `youtube-nocookie.com`, `loadVideoById`, `prev`/`next` thumbnail prefetching, `preconnect` hints in `layout.tsx`, and an instant poster underlay in `PhoneScreen.tsx` + `PhoneMockup.tsx` to eliminate black-screen switch delays.
 - **feat(hero,ui):** Upgraded `FloatingReelCards.tsx` + `reel-dock.css` to a 3-slot sliding window across all 6 `REEL_VIDEOS` (titles `<= 18` chars in `videoData.ts`) with vertical `mask-image` fade, `rotateY(-10deg)` perspective, deep layered shadows, and active orange glow; added grounded elliptical phone shadow, warm radial bezel rim (`Hero3D.tsx`), CTA inner highlight/underglow, and `backdrop-blur-md` pills (`HeroLeft.tsx`).
 

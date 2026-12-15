@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { REEL_VIDEOS } from "@/config/videoData";
 import AsciiMatrixBackground from "@/components/ui/AsciiMatrixBackground";
 import PhoneMockup from "@/components/ui/PhoneMockup";
 import ViewportFrame from "@/components/hud/ViewportFrame";
@@ -12,6 +13,9 @@ import StageOrnaments from "@/components/hero/StageOrnaments";
 
 export default function Hero3D() {
   const [activeIndex, setActiveIndex] = useState(0);
+  useEffect(() => {
+    setActiveIndex(Math.floor(Math.random() * REEL_VIDEOS.length));
+  }, []);
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { REEL_VIDEOS } from "@/config/videoData";
+import { REEL_VIDEOS, getRandomReelIndex } from "@/config/videoData";
 import { useYoutubePlayer } from "@/hooks/useYoutubePlayer";
 import { playClickSound, playSwipeHum } from "@/utils/audio";
 import PhoneControls from "./PhoneControls";
@@ -42,17 +42,19 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
     !current.localSrc
   );
 
-  const goPrev = useCallback(() => {
+  const step = useCallback((compute: (prev: number) => number) => {
     playSwipeHum();
     setLocalPlaying(false);
-    setIndex((prev) => (prev - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length);
+    setIndex(compute);
   }, [setIndex]);
 
-  const goNext = useCallback(() => {
-    playSwipeHum();
-    setLocalPlaying(false);
-    setIndex((prev) => (prev + 1) % REEL_VIDEOS.length);
-  }, [setIndex]);
+  const goPrev = useCallback(() => step((p) => (p - 1 + REEL_VIDEOS.length) % REEL_VIDEOS.length), [step]);
+  const goNext = useCallback(() => step((p) => (p + 1) % REEL_VIDEOS.length), [step]);
+  const goRandom = useCallback(() => step((p) => getRandomReelIndex(p)), [step]);
+
+  useEffect(() => {
+    if (activeIndex === undefined) setInternalIndex(getRandomReelIndex());
+  }, [activeIndex]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -71,9 +73,9 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
 
   useEffect(() => {
     if (!isVisible) return;
-    const timer = setTimeout(goNext, getRandomDelay());
+    const timer = setTimeout(goRandom, getRandomDelay());
     return () => clearTimeout(timer);
-  }, [index, isVisible, goNext]);
+  }, [index, isVisible, goRandom]);
 
   const toggleMute = () => {
     playClickSound();

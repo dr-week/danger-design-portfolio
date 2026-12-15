@@ -13,3 +13,10 @@ export const REEL_VIDEOS: ReelVideo[] = [
   { id: "i3zSLeaK3tE", category: "EDITING", title: "Himalayas Cut" },
   { id: "as-O5psBqwM", category: "CAR REELS", title: "Akira Nakai Reel" },
 ];
+
+export function getRandomReelIndex(exclude?: number): number {
+  if (REEL_VIDEOS.length <= 1) return 0;
+  let next = Math.floor(Math.random() * REEL_VIDEOS.length);
+  while (next === exclude) next = Math.floor(Math.random() * REEL_VIDEOS.length);
+  return next;
+}
