@@ -5,6 +5,7 @@ import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
 import CursorFollower from "@/components/ui/CursorFollower";
 import DesktopCanvasGate from "@/components/ui/DesktopCanvasGate";
 import MobileDesktopNotice from "@/components/ui/MobileDesktopNotice";
+import WelcomeShutter from "@/components/ui/WelcomeShutter";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 
 const spaceGrotesk = Space_Grotesk({
@@ -42,6 +43,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <WelcomeShutter />
           <DesktopCanvasGate />
           <CursorFollower />
           <SmoothScrollProvider>{children}</SmoothScrollProvider>

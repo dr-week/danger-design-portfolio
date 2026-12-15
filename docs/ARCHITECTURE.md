@@ -11,7 +11,7 @@
 | `src/app/error.tsx` | 30 | OK |
 | `src/app/globals.css` | 132 | OK |
 | `src/app/lab/page.tsx` | 77 | OK |
-| `src/app/layout.tsx` | 53 | OK |
+| `src/app/layout.tsx` | 55 | OK |
 | `src/app/loading.tsx` | 11 | OK |
 | `src/app/news/[slug]/page.tsx` | 85 | OK |
 | `src/app/news/page.tsx` | 71 | OK |
@@ -84,6 +84,7 @@
 | `src/components/ui/ThemeSwitcher.tsx` | 144 | OK |
 | `src/components/ui/TornDivider.tsx` | 26 | OK |
 | `src/components/ui/WeatherCanvas.tsx` | 150 | OK |
+| `src/components/ui/WelcomeShutter.tsx` | 75 | OK |
 | `src/components/ui/ZuariTelemetryHUD.tsx` | 44 | OK |
 | `src/components/work/work-deck.css` | 89 | OK |
 | `src/components/work/WorkArchiveGrid.tsx` | 98 | OK |
@@ -121,4 +122,4 @@
 | `src/utils/shuffleReels.ts` | 23 | OK |
 | `tests/unit.test.mjs` | 53 | OK |
 
-**Total tracked files:** 114 | **Violations:** 5
+**Total tracked files:** 115 | **Violations:** 5

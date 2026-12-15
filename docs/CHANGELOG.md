@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat(ui):** Added conceptual split-door `WelcomeShutter.tsx` opening animation on first visit, mounted in `layout.tsx`.
 - **feat(hero):** Added `HeroHeadline.tsx` with a 5–8s randomized animated headline slideshow wired into `HeroLeft.tsx`.
 - **feat(hero,audio):** Added `googlevideo.com`/`youtube.com` CDN preconnects in `layout.tsx` for faster muted autoplay and added an `ease-in-out` animated `Make some noise` prompt on the mute button in `PhoneControls.tsx`.
 - **chore(docs):** Added `scripts/sync-docs.mjs` (`npm run sync-docs`) to auto-generate `docs/ARCHITECTURE.md` module registry, enforce the 150-LOC cap, and append `CHANGELOG.md` entries.
