@@ -24,16 +24,16 @@ export function wrapRelative(raw: number, totalTrack: number): number {
   return ((((raw + half) % totalTrack) + totalTrack) % totalTrack) - half;
 }
 
-const FLAT_HALF_WIDTH = 320;
-
 export function getWheelTransform(d: number) {
-  const excess = Math.max(0, Math.abs(d) - FLAT_HALF_WIDTH);
+  const t = d / 650;
+  const absT = Math.abs(t);
   const x = d;
-  const y = excess * excess * 0.00045;
-  const rotateDeg = Math.sign(d) * Math.min(18, excess * 0.028);
-  const opacity = Math.max(0.25, 1 - Math.abs(d) / 1400);
-  const zIndex = Math.max(1, Math.round(20 - Math.abs(d) / 80));
-  return { x, y, rotateDeg, opacity, zIndex };
+  const y = Math.pow(absT, 3.2) * 95;
+  const rotateDeg = Math.sign(t) * Math.pow(absT, 2.2) * 14;
+  const scale = Math.max(0.72, 1.14 - Math.pow(absT, 1.35) * 0.36);
+  const zIndex = Math.round(50 - absT * 30);
+  const opacity = Math.max(0.4, 1 - Math.pow(absT, 2.6) * 0.6);
+  return { x, y, rotateDeg, scale, opacity, zIndex };
 }
 
 export function getEdgeVelocity(normX: number, maxSpeed = 3.5): number {

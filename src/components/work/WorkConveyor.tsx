@@ -3,12 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { CardPoolItem } from "@/data/cardPool";
-import {
-  getEdgeVelocity,
-  getWheelTransform,
-  padConveyorPool,
-  wrapRelative,
-} from "@/utils/conveyorMath";
+import { getWheelTransform, padConveyorPool, wrapRelative } from "@/utils/conveyorMath";
 import { playClickSound, playSwipeHum } from "@/utils/audio";
 import WorkCard from "./WorkCard";
 import "./work-conveyor.css";
@@ -18,7 +13,7 @@ interface WorkConveyorProps {
 }
 
 const CARD_SPACING = 285;
-const BASE_SPEED = 0.65;
+const BASE_SPEED = 0.7;
 
 export default function WorkConveyor({ items }: WorkConveyorProps) {
   const ring = padConveyorPool(items, 9);
@@ -28,62 +23,47 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const scrollPosRef = useRef(0);
   const velocityRef = useRef(BASE_SPEED);
-  const arrowDirRef = useRef<-1 | 0 | 1>(0);
-  const isVisibleRef = useRef(true);
+  const targetVelRef = useRef(BASE_SPEED);
   const hoveredRef = useRef<number | null>(null);
   const dragRef = useRef<{ active: boolean; lastX: number }>({ active: false, lastX: 0 });
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [activeIdx, setActiveIdx] = useState<number | null>(0);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || ring.length === 0) return;
+    if (ring.length === 0) return;
 
     const layoutCards = () => {
+      let centerIdx: number | null = hoveredRef.current;
       ring.forEach((_, idx) => {
         const el = cardRefs.current[idx];
         if (!el) return;
         const d = wrapRelative(idx * CARD_SPACING - scrollPosRef.current, totalTrack);
-        const { x, y, rotateDeg, opacity, zIndex } = getWheelTransform(d);
+        const { x, y, rotateDeg, scale, opacity, zIndex } = getWheelTransform(d);
         const isHov = hoveredRef.current === idx;
+        if (centerIdx === null && Math.abs(d) < 150) centerIdx = idx;
         el.style.transform = isHov
-          ? `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${(y - 28).toFixed(1)}px), 0) rotate(0deg) scale(1.06)`
-          : `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) rotate(${rotateDeg.toFixed(2)}deg) scale(0.96)`;
+          ? `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${(y - 24).toFixed(1)}px), 0) rotate(0deg) scale(1.16)`
+          : `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) rotate(${rotateDeg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         el.style.opacity = isHov ? "1" : opacity.toFixed(2);
-        el.style.zIndex = String(isHov ? 40 : zIndex);
+        el.style.zIndex = String(isHov ? 60 : zIndex);
       });
+      setActiveIdx((prev) => (prev === centerIdx ? prev : centerIdx));
     };
 
     layoutCards();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
-    const obs = new IntersectionObserver(([e]) => { isVisibleRef.current = e.isIntersecting; }, { threshold: 0.05 });
-    obs.observe(stage);
-
     const tick = () => {
       rafId = requestAnimationFrame(tick);
-      if (!isVisibleRef.current) return;
-      const target =
-        hoveredRef.current !== null
-          ? 0
-          : arrowDirRef.current !== 0
-          ? arrowDirRef.current * 4.5
-          : BASE_SPEED;
-      velocityRef.current += (target - velocityRef.current) * 0.08;
-      if (!dragRef.current.active) scrollPosRef.current += velocityRef.current;
+      if (document.hidden) return;
+      velocityRef.current += (targetVelRef.current - velocityRef.current) * 0.08;
+      if (!dragRef.current.active) scrollPosRef.current -= velocityRef.current;
       layoutCards();
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(rafId); obs.disconnect(); };
+    return () => cancelAnimationFrame(rafId);
   }, [ring.length, totalTrack]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(pointer: coarse)").matches || !stageRef.current || arrowDirRef.current !== 0) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    const edgeVel = getEdgeVelocity((e.clientX - rect.left) / rect.width, 3.5);
-    if (edgeVel !== 0) velocityRef.current += (edgeVel - velocityRef.current) * 0.15;
-  };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "touch") return;
@@ -95,19 +75,18 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
     if (!dragRef.current.active) return;
     const dx = e.clientX - dragRef.current.lastX;
     dragRef.current.lastX = e.clientX;
-    scrollPosRef.current -= dx;
-    velocityRef.current = -dx * 0.45;
+    scrollPosRef.current += dx;
+    velocityRef.current = dx * 0.45;
   };
 
   const stepBy = (dir: -1 | 1) => {
     playClickSound();
-    scrollPosRef.current += dir * CARD_SPACING;
+    scrollPosRef.current -= dir * CARD_SPACING;
   };
 
   return (
     <div
       ref={stageRef}
-      onMouseMove={handleMouseMove}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={() => { dragRef.current.active = false; }}
@@ -115,21 +94,21 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
       className="conveyor-stage"
     >
       <div
-        className="conveyor-arrow-zone left-0"
-        onMouseEnter={() => { playSwipeHum(); arrowDirRef.current = -1; }}
-        onMouseLeave={() => { arrowDirRef.current = 0; }}
+        className="conveyor-arrow-zone left-4"
+        onMouseEnter={() => { playSwipeHum(); targetVelRef.current = -4.5; }}
+        onMouseLeave={() => { targetVelRef.current = BASE_SPEED; }}
       >
-        <button type="button" onClick={() => stepBy(-1)} aria-label="Rotate deck left" className="conveyor-arrow-btn">
+        <button type="button" onClick={() => stepBy(-1)} aria-label="Rotate deck left" className="conveyor-arrow-btn cursor-pointer">
           <ChevronLeft className="w-5 h-5" />
         </button>
       </div>
 
       <div
-        className="conveyor-arrow-zone right-0"
-        onMouseEnter={() => { playSwipeHum(); arrowDirRef.current = 1; }}
-        onMouseLeave={() => { arrowDirRef.current = 0; }}
+        className="conveyor-arrow-zone right-4"
+        onMouseEnter={() => { playSwipeHum(); targetVelRef.current = 4.5; }}
+        onMouseLeave={() => { targetVelRef.current = BASE_SPEED; }}
       >
-        <button type="button" onClick={() => stepBy(1)} aria-label="Rotate deck right" className="conveyor-arrow-btn">
+        <button type="button" onClick={() => stepBy(1)} aria-label="Rotate deck right" className="conveyor-arrow-btn cursor-pointer">
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
@@ -138,14 +117,15 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
         <div
           key={item.ringKey}
           ref={(el) => { cardRefs.current[idx] = el; }}
-          className={`conveyor-card ${hoveredIdx === idx ? "is-hovered" : ""}`}
+          className={`conveyor-card ${activeIdx === idx ? "is-hovered" : ""}`}
         >
           <WorkCard
             item={item}
-            isActive={hoveredIdx === idx}
+            isActive={activeIdx === idx}
             onHover={(hov) => {
               hoveredRef.current = hov ? idx : null;
-              setHoveredIdx(hov ? idx : null);
+              targetVelRef.current = hov ? 0 : BASE_SPEED;
+              if (hov) setActiveIdx(idx);
             }}
           />
         </div>
