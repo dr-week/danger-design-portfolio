@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **feat(mobile,ux):** Added dismissible `MobileDesktopNotice.tsx` (mounted in `layout.tsx`) informing mobile visitors to open on desktop for the full 3D experience, with `sessionStorage` persistence and `44x44px` dismiss button.
 - **feat(responsive,a11y):** Improved flexible usage across desktop, tablet, and mobile: extended `useDeviceMode.ts` with `isTablet` and `isTouch`, made `.work-card` fluid (`clamp()`) with tablet overlap tuning (`work-deck.css`), gated `WorkDeck.tsx` hover-pop on `pointer: fine` while exposing `<` / `>` deal buttons on all viewports, and added keyboard navigation (`Arrow` keys + `M` mute) to `PhoneMockup.tsx`.
 - **perf,feat(mobile):** Optimized Android Web experience: gated `GlobalCanvas` behind `DesktopCanvasGate.tsx` (`min-width: 768px` + `pointer: fine`), switched phone touch swipe to horizontal `clientX` with `touch-action: pan-y`, disabled mobile 3D levitate/parallax/blur layers (`phone-mockup.css`, `Hero3D.tsx`), added tap-to-play fallback (`PhoneScreen.tsx`), paused playback on `document.hidden` (`useYoutubePlayer.ts`), hid `FloatingReelCards` on `< 640px`, and added `theme-color` + `overscroll-y-contain` (`layout.tsx`).
 - **feat,fix(hero,video):** Expanded `REEL_VIDEOS` in `videoData.ts` from 6 to all 48 `@DishantNaik` Shorts (oEmbed-verified, titles `<= 22` chars) and added automatic `onError` skip (`useYoutubePlayer.ts`, `PhoneMockup.tsx`, `Hero3D.tsx`) to filter out any restricted/non-embeddable videos at runtime.

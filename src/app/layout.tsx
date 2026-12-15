@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
 import CursorFollower from "@/components/ui/CursorFollower";
 import DesktopCanvasGate from "@/components/ui/DesktopCanvasGate";
+import MobileDesktopNotice from "@/components/ui/MobileDesktopNotice";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 
 const spaceGrotesk = Space_Grotesk({
@@ -42,6 +43,7 @@ export default function RootLayout({
           <DesktopCanvasGate />
           <CursorFollower />
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <MobileDesktopNotice />
         </ThemeProvider>
       </body>
     </html>
