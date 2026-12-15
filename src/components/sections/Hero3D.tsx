@@ -53,13 +53,7 @@ export default function Hero3D() {
 
         {/* Right: 3D Vertical 9:16 iPhone Mockup */}
         <div className="lg:col-span-6 flex justify-center items-center relative">
-          <div
-            className="absolute inset-0 rounded-full scale-110 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(245,158,11,0.16) 0%, rgba(245,158,11,0) 70%)",
-            }}
-          />
+          <div className="absolute inset-0 rounded-full scale-110 pointer-events-none glow-brand-orange" />
           <PhoneMockup />
         </div>
       </div>

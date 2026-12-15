@@ -116,7 +116,7 @@ export default function PhoneMockup() {
                 src={`https://www.youtube.com/embed/${current.id}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&enablejsapi=1&playsinline=1&loop=1&playlist=${current.id}&rel=0&modestbranding=1`}
                 title={current.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                className="w-full h-full border-0 pointer-events-none"
+                className="w-full h-full border-0 pointer-events-none scale-[1.35]"
               />
             )}
 
