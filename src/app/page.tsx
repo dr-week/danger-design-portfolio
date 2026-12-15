@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Hero3D from "@/components/sections/Hero3D";
 import WorkSection from "@/components/WorkSection";
 import ServicesPillars from "@/components/sections/ServicesPillars";
+import LiveProductsSection from "@/components/sections/LiveProductsSection";
 import ContactSection from "@/components/sections/ContactSection";
 import KineticSkewWrapper from "@/components/ui/KineticSkewWrapper";
 import { useAppStore } from "@/store/useAppStore";
@@ -29,6 +30,11 @@ export default function Home() {
       {/* ACT III: 3 CORE SERVICE PILLARS */}
       <KineticSkewWrapper>
         <ServicesPillars />
+      </KineticSkewWrapper>
+
+      {/* ACT IV: LIVE WEBSITES & TOOLS */}
+      <KineticSkewWrapper>
+        <LiveProductsSection />
       </KineticSkewWrapper>
 
       {/* ACT V: DIRECT SERVERLESS DISPATCH */}

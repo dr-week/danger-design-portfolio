@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **feat(work,projects):** Added `LiveProductsSection.tsx` (63 LOC) + `src/config/liveSites.ts` (40 LOC) linking real `dr-week` GitHub Pages sites (`Zuari Framework`, `Goa Exam Prep`, `RETRO-MIX`, `Agent-DCODE`) and added mobile center-snap active detection to `WorkSection.tsx` (115 LOC).
 - **feat(brand,logo):** Recolored `public/logo.png` flame to Danger Labs Orange Gradient (`#FF4D00` → `#FFA000`) with crisp white skull on 100% transparent background; created `BrandLogo3D.tsx` (18 LOC) with 3D perspective float animation in `brand.css` and replaced the Hero `★` star and Navbar icon.
 - **fix,perf(scroll):** Flipped scroll-velocity skew direction (`[4.5, -4.5]`) in `KineticSkewWrapper.tsx` (60 LOC) with smoother spring physics on desktop and disabled skew/audio on Android touch devices (`pointer: coarse`) to eliminate swipe jitter.
 - **fix,docs(copy,rules):** Removed all robotic jargon and fake telemetry across `HeroLeft.tsx`, `Navbar.tsx`, `ViewportFrame.tsx`, `BottomTicker.tsx`, `WorkSection.tsx`, `ServicesPillars.tsx`, `InstagramConnectCard.tsx`, and `ContactFields.tsx`; added strict Copy & Content Rules to `AGENTS.md`, `ADR-003` to `docs/DECISIONS.md`, and an automated regression test in `tests/unit.test.mjs`.

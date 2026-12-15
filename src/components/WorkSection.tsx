@@ -33,6 +33,24 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
     setSelected(visible[(idx + dir + visible.length) % visible.length]);
   };
 
+  const handleDeckScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    if (window.innerWidth > 768) return;
+    const container = e.currentTarget;
+    const center = container.scrollLeft + container.clientWidth / 2;
+    const cards = Array.from(container.children) as HTMLElement[];
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    cards.forEach((card, idx) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const dist = Math.abs(cardCenter - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    setActiveIndex(bestIdx);
+  };
+
   return (
     <section id="archive" className="px-5 md:px-12 lg:px-16 py-12 md:py-24 border-t border-zinc-800/80 bg-[#0A0A0B]">
       <div className="max-w-7xl mx-auto space-y-5 md:space-y-6">
@@ -71,7 +89,7 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
           ))}
         </div>
 
-        <div className="work-deck">
+        <div className="work-deck" onScroll={handleDeckScroll}>
           {visible.map((item, idx) => (
             <WorkCard
               key={item.id}
