@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "node --test tests/unit.test.mjs",
     "sync-videos": "node scripts/sync-videos.js",
     "sync-assets": "node scripts/sync-assets.js"
   },
