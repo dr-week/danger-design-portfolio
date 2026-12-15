@@ -8,6 +8,7 @@ import ViewportFrame from "@/components/hud/ViewportFrame";
 import BottomTicker from "@/components/hud/BottomTicker";
 import HeroLeft from "@/components/hero/HeroLeft";
 import FloatingReelCards from "@/components/hero/FloatingReelCards";
+import StageOrnaments from "@/components/hero/StageOrnaments";
 
 export default function Hero3D() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -24,7 +25,7 @@ export default function Hero3D() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative w-full min-h-[100svh] flex flex-col justify-between pt-20 overflow-hidden bg-bg"
+      className="relative w-full min-h-[100svh] flex flex-col justify-between pt-16 overflow-hidden bg-bg"
     >
       <ViewportFrame />
 
@@ -33,17 +34,20 @@ export default function Hero3D() {
       </motion.div>
 
       <div className="relative z-10 flex-1 flex items-center px-5 md:px-12 lg:px-16 py-6">
-        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           <motion.div style={{ y: yText }} className="lg:col-span-6">
             <HeroLeft />
           </motion.div>
 
           <motion.div
             style={{ y: yPhone }}
-            className="lg:col-span-6 flex flex-col-reverse lg:flex-row items-center justify-center gap-4 relative"
+            className="lg:col-span-6 flex flex-col-reverse lg:flex-row items-center justify-center gap-3 relative"
           >
             <div className="absolute inset-0 rounded-full scale-110 pointer-events-none glow-brand-orange" />
-            <FloatingReelCards activeIndex={activeIndex} onSelect={setActiveIndex} />
+            <StageOrnaments />
+            <div className="lg:-mr-6 z-20">
+              <FloatingReelCards activeIndex={activeIndex} onSelect={setActiveIndex} />
+            </div>
             <PhoneMockup activeIndex={activeIndex} onSelectIndex={setActiveIndex} />
           </motion.div>
         </div>

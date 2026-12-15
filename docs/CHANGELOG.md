@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-14
+- **feat(hero,work):** Upgraded Hero to HUD-framed Creative Engineering Lab (`Navbar.tsx` 110 LOC, `ViewportFrame.tsx` 36 LOC, `HeroLeft.tsx` 78 LOC, `StageOrnaments.tsx` 57 LOC, `BottomTicker.tsx` 34 LOC, `Hero3D.tsx` 59 LOC) and replaced swipe carousel with Restrained Matte-Dark Featured Work Fanned Card Deck (`WorkSection.tsx` 90 LOC, `WorkCard.tsx` 81 LOC, `WorkModal.tsx` 81 LOC, `work-deck.css` 65 LOC).
 - **refactor(cv):** Split `cv/page.tsx` (694 LOC) into `cvData.ts` (31 LOC), `CvHeader.tsx` (70 LOC), `CvSkills.tsx` (59 LOC), `CvExperience.tsx` (30 LOC), and `cv/page.tsx` (47 LOC).
 - **refactor(contact):** Split `ContactSection.tsx` (167 LOC) into `ContactSection.tsx` (94 LOC) + `ContactFields.tsx` (95 LOC).
 - **refactor(nav):** Split `Navbar.tsx` (180 LOC) into `Navbar.tsx` (110 LOC) + `MobileMenu.tsx` (65 LOC).

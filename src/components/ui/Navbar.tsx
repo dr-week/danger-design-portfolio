@@ -1,16 +1,39 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import MobileMenu from "./MobileMenu";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Volume2, VolumeX, Menu, X, Terminal } from "lucide-react";
-import { toggleSFX, isSFXEnabled, playClickSound } from "@/utils/audio";
-import ThemeSwitcher from "./ThemeSwitcher";
+import { Volume2, VolumeX, Menu, X, ArrowUpRight } from "lucide-react";
+import { toggleSFX, playClickSound } from "@/utils/audio";
+import { withBasePath } from "@/utils/path";
+import MobileMenu from "./MobileMenu";
+
+const NAV_LINKS = [
+  { href: "/#archive", label: "[ WORK ]", isRoute: false },
+  { href: "/#services", label: "[ SERVICES ]", isRoute: false },
+  { href: "/culture", label: "[ CULTURE ]", isRoute: true },
+  { href: "/cv", label: "[ CV ]", isRoute: true },
+  { href: "/lab", label: "[ LABS ]", isRoute: true },
+];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sfxOn, setSfxOn] = useState(true);
+  const [istTime, setIstTime] = useState("11:15 AM IST");
+
+  useEffect(() => {
+    const update = () => {
+      const now = new Date().toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+      setIstTime(`${now.toUpperCase()} IST`);
+    };
+    update();
+    const timer = setInterval(update, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleToggleSFX = () => {
     const nextState = toggleSFX();
@@ -19,84 +42,61 @@ export default function Navbar() {
   };
 
   return (
-    <motion.header 
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="fixed top-0 left-0 w-full z-50 bg-bg/80 backdrop-blur-md border-b border-border"
-    >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Brand Logo / Wordmark */}
-        <Link 
-          href="/" 
-          onClick={playClickSound}
-          data-cursor-hover
-          className="font-black text-lg tracking-tighter text-text-primary hover:text-accent transition-colors uppercase flex items-center gap-2.5"
-        >
+    <header className="fixed top-0 left-0 w-full z-50 bg-[#09090B]/85 backdrop-blur-md border-b border-zinc-800/80">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+        <Link href="/" onClick={playClickSound} className="flex items-center gap-2.5 shrink-0">
           <img
-            src="/danger-design-portfolio/logo.png"
-            alt="Danger Labs Logo"
-            width={28}
-            height={28}
-            className="w-7 h-7 object-contain"
+            src={withBasePath("/logo.png")}
+            alt="Danger Labs"
+            width={26}
+            height={26}
+            className="w-6 h-6 object-contain"
           />
-          <span>DANGER<span className="text-text-secondary">.LABS</span></span>
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-text-secondary font-bold">
-          <a href="#work" onClick={playClickSound} data-cursor-hover className="hover:text-amber-400 transition-colors">
-            // WORK
-          </a>
-          <a href="#dev" onClick={playClickSound} data-cursor-hover className="hover:text-amber-400 transition-colors">
-            // DEV ENGINE
-          </a>
-          <Link href="/news" onClick={playClickSound} data-cursor-hover className="hover:text-amber-400 transition-colors">
-            // JOURNAL
-          </Link>
-          <Link href="/cv" onClick={playClickSound} data-cursor-hover className="text-amber-400 hover:text-white transition-colors">
-            // CV RESUME
-          </Link>
-          <Link href="/lab" onClick={playClickSound} data-cursor-hover className="hover:text-amber-400 transition-colors">
-            // WEBGL LAB
-          </Link>
-          <a href="#contact" onClick={playClickSound} data-cursor-hover className="hover:text-amber-400 transition-colors">
-            // CONTACT
-          </a>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          {/* Theme Switcher & Experience Customizer */}
-          <ThemeSwitcher />
-
-          {/* SFX Audio Engine HUD Toggle */}
-          <button
-            onClick={handleToggleSFX}
-            className="font-mono text-[10px] text-accent border border-accent/30 bg-accent/10 px-2.5 py-1.5 uppercase tracking-wider hover:bg-accent hover:text-bg transition-colors flex items-center gap-1.5 rounded-md"
-            title="Toggle Web Audio SFX"
-          >
-            {sfxOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-            <span>[ SFX: {sfxOn ? "ON" : "OFF"} ]</span>
-          </button>
-
-          {/* Live Availability Status Indicator */}
-          <div className="hidden sm:flex items-center gap-2 border border-border bg-surface px-3 py-1.5 rounded-full">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="font-mono text-[10px] text-text-primary uppercase tracking-wider">
-              AVAILABLE 2026
+          <div>
+            <div className="flex items-center gap-1.5 font-black text-sm tracking-tight text-zinc-100 uppercase">
+              <span>DANGER.LABS //</span>
+              <span className="w-2 h-2 rounded-full bg-brand-gradient animate-pulse" />
+            </div>
+            <span className="hidden sm:block font-mono text-[9px] text-zinc-500 uppercase tracking-widest">
+              MULTIDISCIPLINARY ENGINE // GOA, INDIA
             </span>
           </div>
+        </Link>
 
-          {/* Mobile Menu Toggle Button */}
+        <nav className="hidden lg:flex items-center gap-5 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
+          {NAV_LINKS.map((item) =>
+            item.isRoute ? (
+              <Link key={item.href} href={item.href} onClick={playClickSound} className="hover:text-orange-400 transition-colors">
+                {item.label}
+              </Link>
+            ) : (
+              <a key={item.href} href={item.href} onClick={playClickSound} className="hover:text-orange-400 transition-colors">
+                {item.label}
+              </a>
+            )
+          )}
+        </nav>
+
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="hidden md:flex flex-col items-end font-mono text-[9px] leading-tight">
+            <span className="text-zinc-300">{istTime} // GOA, IN</span>
+            <button onClick={handleToggleSFX} className="text-orange-400 hover:text-orange-300 flex items-center gap-1">
+              {sfxOn ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
+              <span>[ SOUND: {sfxOn ? "ON" : "OFF"} ]</span>
+            </button>
+          </div>
+
+          <a
+            href="/#contact"
+            className="hidden sm:inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-md bg-zinc-900 border border-zinc-700 hover:border-orange-400 font-mono text-[10px] font-bold text-zinc-100 uppercase tracking-wider transition-colors"
+          >
+            <span>START PROJECT</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-orange-400" />
+          </a>
+
           <button
-            onClick={() => {
-              playClickSound();
-              setMobileMenuOpen(!mobileMenuOpen);
-            }}
-            className="md:hidden font-mono text-xs text-accent border border-border bg-surface px-2.5 py-1.5 rounded-md flex items-center gap-1"
+            onClick={() => { playClickSound(); setMobileMenuOpen(!mobileMenuOpen); }}
+            className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center border border-zinc-800 bg-zinc-900 text-orange-400 rounded-md"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -105,6 +105,6 @@ export default function Navbar() {
       </div>
 
       <MobileMenu open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-    </motion.header>
+    </header>
   );
 }
