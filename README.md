@@ -1,137 +1,85 @@
-# DANGER DESIGN // CREATIVE ENGINEERING & VISUAL DIRECTION PORTFOLIO
+# Danger.Labs — Creative Studio Portfolio
 
-> High-frequency CGI visual direction, brutalist spatial architecture, and zero-latency WebGL interfaces. Built for high-tier clients and award-winning showcase performance.
+> Motion, brand identity, 3D/VFX, and AI automation studio by **Dishant Naik** (Goa, India).
 
-🌐 **LIVE SHOWCASE:** [https://dr-week.github.io/danger-design-portfolio/](https://dr-week.github.io/danger-design-portfolio/)
-
----
-
-## ⚡ TECH STACK & FRAMEWORK ARCHITECTURE
-
-- **Framework:** Next.js 15.5 (App Router, Turbopack)
-- **UI Runtime:** React 19, TypeScript 5.7+
-- **Styling:** Tailwind CSS 4 (PostCSS plugin mode)
-- **Motion & Kinematics:** Framer Motion 12, Lenis Scroll
-- **3D & WebGL:** Three.js 0.174, `@react-three/fiber` 9, `@react-three/drei` 10, GPGPU Particle Engine
-- **Audio Engine:** Zero-dependency Web Audio API SFX engine (`src/utils/audio.ts`)
-- **Static Export & Hosting:** Next.js `output: 'export'` (`out/`) deployed to GitHub Pages via GitHub Actions
+**Live Site:** [https://dr-week.github.io/danger-design-portfolio/](https://dr-week.github.io/danger-design-portfolio/)
 
 ---
 
-## 🎬 THE 5-ACT NARRATIVE & VISUAL PACING HIERARCHY
+## Tech Stack
 
-```
-[ ACT I: THE TRANSMISSION ]    --> Hero 3D Mobile Reel Carousel (Root `/`)
-[ ACT II: THE ARCHIVE MATRIX ] --> 14-Domain Anonymized Taxonomies (`/systems`, `/culture`, `/spatial`)
-[ ACT III: THE KINETIC CRUCIBLE] --> Automotive Skew & Architectural Sunbeam Monoliths
-[ ACT IV: THE ENGINE ROOM ]    --> Systems Engineering, Rust LLM Orchestrator & Gloomy Rain
-[ ACT V: SERVERLESS DISPATCH ] --> Direct Client Intake & Instant Project Dispatch
-```
-
-### Page-by-Page Feature Assignment Matrix
-
-1. **Root (`/`) — Instant Authority Hook**
-   - **Hero Component:** `Hero3D.tsx` (Adaptive 3D Mobile Phone Reel Carousel).
-   - **Visual Effects:** 3D Mouse Tilt (`rotateX`/`rotateY`), Amber Backdrop Glow (`bg-amber-500/15 blur-3xl`), Multi-Drop Shadow, Non-Intrusive Ambient ASCII Matrix Overlay (`opacity-15`).
-   - **Content:** Video editing reels & photography highlights from YouTube (@DishantNaik).
-   - **Continuity:** Smooth scroll indicator leading down through the complete 5-Act Portfolio Narrative.
-
-2. **Route (`/spatial`) — Spatial & Architecture**
-   - **Atmosphere:** GPU Particle Rain Engine (`WeatherCanvas.tsx`), Thunderstorm point-lights, wide-aspect Bento grids, `FrameScaleScroll.tsx` (Artem Artem scaling), and `HorizontalScrollSection.tsx` (Normal is Boring lateral lens reveal).
-
-3. **Route (`/culture`) — Culture & Brands**
-   - **Atmosphere:** Dense CSS Bento Grids, organic Monogrid GLSL Ink/Brush Reveal Shaders (`BrushTextureRevealPlane.tsx`) on hover, high-contrast fashion & brand identity cuts.
-
-4. **Route (`/systems`) — Systems & Logic**
-   - **Atmosphere:** Rigid brutalist wireframe grid, orthographic camera angle, cyan rim lighting, state machine & additive print specs.
-
-5. **Route (`/work/[slug]`) — Deep-Dive Case Studies**
-   - **Atmosphere:** MDX Dynamic Case Study Routes, edge-to-edge media players, Lenis Virtual Momentum Parallax depth.
+- **Framework:** Next.js 15.5 (App Router, `output: 'export'`, `basePath: '/danger-design-portfolio'` in production)
+- **Runtime & Types:** React 19, TypeScript 5.7
+- **Styling:** Tailwind CSS 4 + modular CSS (`fluid.css`, `brand.css`, `phone-mockup.css`, `reel-dock.css`, `work-deck.css`)
+- **Motion & 3D:** Framer Motion 12, Lenis Smooth Scroll, Three.js (`DesktopCanvasGate` loads WebGL only on desktop `pointer: fine`)
+- **Audio:** Zero-dependency Web Audio API SFX (`src/utils/audio.ts`)
+- **Hosting:** GitHub Pages via `.github/workflows/deploy.yml` (`./out`)
 
 ---
 
-## 🛠️ LOCAL DEVELOPMENT
+## Key Features & Architecture
 
-### Prerequisites
-- **Node.js**: v18.0+
-- **Package Manager**: `npm`
+1. **Hero 3D Phone & Reel Stage (`/`)**
+   - 3D 9:16 iPhone mockup (`PhoneMockup.tsx`) powered by a single persistent `YT.Player` (`useYoutubePlayer.ts`) with instant thumbnail underlay and automatic `onError` skipping for restricted videos.
+   - 48 `@DishantNaik` Shorts (`src/config/videoData.ts`) shuffled client-side on every refresh with a `sessionStorage` no-repeat guard (`src/utils/shuffleReels.ts`).
+   - Android-optimized: horizontal swipe (`touch-action: pan-y`), tap-to-play fallback, `DesktopCanvasGate` skipping Three.js on mobile, and `document.hidden` pause.
+2. **Featured Work Edge-Pop Deck & `/work` Archive**
+   - `CARD_POOL` (`src/data/cardPool.ts`) + zero-duplicate `cardDealer.ts` dealing 4 cards on mount and popping unseen cards on outer-card hover (`600ms` cooldown) or mobile `<` / `>` controls.
+   - Normalized category filters (`ALL`, `BRANDING`, `CAMPAIGNS`, `PRINT`, `AI AUTOMATION`) and dedicated `/work` gallery (`WorkArchiveGrid.tsx`) + `/work/[slug]` detail routes.
+3. **3 Core Services, Live Projects & Contact**
+   - `ServicesPillars.tsx` (Video & Motion, Brand & Creative, Web & AI Automation), `LiveProductsSection.tsx`, `InstagramConnectCard.tsx` (`@danger.labs` QR), and `ContactSection.tsx`.
+   - Additional routes: `/culture`, `/spatial`, `/systems`, `/cv`, `/lab`, `/news`.
 
-### Installation & Server Execution
+---
+
+## Strict Engineering Guardrails
+
+- **150-LOC Cap:** Every source file in `src/` and `tests/` must stay `<= 150` lines of code.
+- **GitHub Pages `basePath`:** All local static assets use `withBasePath()` (`src/utils/path.ts`).
+- **Human-First Copy:** Clear, client-friendly copy enforced by `tests/unit.test.mjs` and `AGENTS.md`.
+- **Docs-as-Code:** `/docs/CONTEXT.md`, `/docs/ARCHITECTURE.md`, `/docs/CHANGELOG.md`, and `/docs/DECISIONS.md` ship in sync with code changes.
+
+---
+
+## Local Development & Verification
 
 ```bash
-# Clone the repository
-git clone https://github.com/dr-week/danger-design-portfolio.git
-
-# Change directory
-cd danger-design-portfolio
-
 # Install dependencies
 npm install
 
-# Run Turbopack development server
+# Run local dev server
 npm run dev
+
+# Run unit tests (title length, service pillars, basePath, copy rules)
+npm test
+
+# Type-check and build static export (./out)
+npx tsc --noEmit && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+### Scripts
+- `npm run dev` — Start Next.js dev server
+- `npm run build` — Build static export into `./out`
+- `npm test` — Run Node test runner (`tests/unit.test.mjs`)
+- `npm run lint` — Run ESLint
+- `npm run sync-videos` / `npm run sync-assets` — Sync media assets
 
 ---
 
-## 🚀 GITHUB HOSTING & DEPLOYMENT GUIDE
+## Repository Structure
 
-### Option A: Deploy to GitHub Pages (Automated Workflow)
-
-1. Push your repository to `main`:
-   ```bash
-   git add .
-   git commit -m "fix: configure static export for GitHub Pages"
-   git push origin main
-   ```
-2. In your GitHub repository, go to **Settings > Pages** and set **Source** to **GitHub Actions**.
-3. The `.github/workflows/deploy.yml` workflow builds the static export (`next build` with `output: 'export'` and `basePath: '/danger-design-portfolio'`) and deploys `./out` to [https://dr-week.github.io/danger-design-portfolio/](https://dr-week.github.io/danger-design-portfolio/).
-
-### Option B: Deploy to Vercel (Recommended for Next.js App Router)
-
-1. Import `dr-week/danger-design-portfolio` on [Vercel Dashboard](https://vercel.com).
-2. Set Environment Variables:
-   - `RESEND_API_KEY`: Your live Resend API key for instant email delivery to `dishant.inbox@gmail.com`.
-3. Click **Deploy**. Vercel will build and host the Next.js App Router natively with 0 configuration required.
-
----
-
-## 📁 REPOSITORY STRUCTURE
-
-```
-d:\CODES\DANGERDESIGN\
-├── .github/workflows/
-│   └── deploy.yml            # GitHub Actions Pages deployment workflow
-├── .project_state/
-│   ├── 01_ARCHITECTURE.md    # Core architecture & GPGPU offload rules
-│   ├── 02_DESIGN_RULES.md    # Cinematic studio aesthetic standards
-│   ├── 03_ACTIVE_SPRINT.md   # Sprint task tracker
-│   └── 04_CONTENT_MAP.md     # Canonical per-route feature matrix
+```text
+danger-design-portfolio/
+├── .github/workflows/        # ci.yml (PR/push checks) & deploy.yml (GitHub Pages)
+├── docs/                     # CONTEXT.md, ARCHITECTURE.md, CHANGELOG.md, DECISIONS.md
+├── public/                   # Compressed .webp portfolio assets, logo.png, QR, /videos
 ├── src/
-│   ├── app/
-│   │   ├── api/contact/      # Resend serverless email endpoint
-│   │   ├── culture/          # Culture & Cinema domain route
-│   │   ├── spatial/          # Spatial & Architecture domain route
-│   │   ├── systems/          # Systems & Logic domain route
-│   │   ├── work/[slug]/      # MDX dynamic case study routes
-│   │   ├── layout.tsx        # Global fonts, Lenis, CursorFollower
-│   │   └── page.tsx          # Master 5-Act Portfolio Narrative
-│   ├── components/
-│   │   ├── WorkSection.tsx   # 6-column Bento Grid taxonomy
-│   │   ├── sections/         # Hero3D, Automotive, Architecture, DevRange, ContactSection
-│   │   └── ui/               # AsciiMatrixBackground, BrushTextureRevealPlane,
-│   │                         # FrameScaleScroll, HorizontalScrollSection, WeatherCanvas
-│   ├── config/
-│   │   └── portfolio.ts      # 14-Domain anonymized taxonomy data
-│   └── utils/
-│       └── audio.ts          # Web Audio API SFX engine
-└── README.md
+│   ├── app/                  # App Router pages (/, /work, /culture, /spatial, /systems, /cv, /lab, /news)
+│   ├── components/           # Modular UI, hero/, hud/, work/, sections/ (all <= 150 LOC)
+│   ├── config/               # videoData.ts, portfolio.ts, services.ts, profile.ts, liveSites.ts
+│   ├── data/                 # cardPool.ts, cvData.ts, instagram-posts.ts
+│   ├── hooks/                # useYoutubePlayer.ts, useDeviceMode.ts
+│   └── utils/                # cardDealer.ts, shuffleReels.ts, deckUtils.ts, audio.ts, path.ts
+├── tests/unit.test.mjs       # Guardrail unit tests
+└── AGENTS.md                 # AI & engineering rules
 ```
-
----
-
-## 📜 LICENSE
-
-Designed & Engineered by **Danger Design // @DishantNaik**. All rights reserved.
