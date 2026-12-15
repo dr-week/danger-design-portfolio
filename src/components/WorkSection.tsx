@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { portfolioItems } from "@/config/portfolio";
@@ -26,13 +26,38 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
 
   const [index, setIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
   const startX = useRef<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const current = items[index] ?? items[0];
-  if (!current) return null;
 
-  const goPrev = () => setIndex((i) => (i - 1 + items.length) % items.length);
-  const goNext = () => setIndex((i) => (i + 1) % items.length);
+  const goPrev = useCallback(() => {
+    setIndex((i) => (i - 1 + items.length) % items.length);
+  }, [items.length]);
+
+  const goNext = useCallback(() => {
+    setIndex((i) => (i + 1) % items.length);
+  }, [items.length]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || dragX !== 0 || items.length <= 1) return;
+    const timer = setTimeout(goNext, 6000);
+    return () => clearTimeout(timer);
+  }, [index, isVisible, dragX, items.length, goNext]);
+
+  if (!current) return null;
 
   const onTouchStart = (e: React.TouchEvent) => {
     startX.current = e.touches[0].clientX;
@@ -48,7 +73,7 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
   };
 
   return (
-    <section id="archive" className="px-5 md:px-12 lg:px-24 py-14 md:py-20 border-t border-border bg-bg">
+    <section ref={sectionRef} id="archive" className="px-5 md:px-12 lg:px-24 py-14 md:py-20 border-t border-border bg-bg">
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="flex items-end justify-between gap-4">
           <div>
