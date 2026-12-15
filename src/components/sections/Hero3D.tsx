@@ -23,7 +23,7 @@ export default function Hero3D() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative w-full flex flex-col justify-center fluid-container pt-20 pb-14 lg:min-h-[90vh] overflow-hidden bg-bg"
+      className="relative w-full min-h-[100svh] flex flex-col justify-center fluid-container pt-20 pb-10 overflow-hidden bg-bg"
     >
       <motion.div style={{ y: yBg }} className="absolute inset-0 pointer-events-none">
         <AsciiMatrixBackground color="#f59e0b" opacity={0.12} fontSize={12} interactive />
@@ -61,7 +61,7 @@ export default function Hero3D() {
 
             <Link
               href="#archive"
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-surface border border-border hover:border-amber-400 text-zinc-100 font-mono text-xs font-bold uppercase tracking-wider rounded-md transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-surface border border-zinc-500 hover:border-amber-400 text-zinc-100 font-mono text-xs font-bold uppercase tracking-wider rounded-md transition-colors"
             >
               View Work
             </Link>
