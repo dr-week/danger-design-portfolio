@@ -130,6 +130,12 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
           />
         </div>
       ))}
+
+      <div className="hidden md:flex absolute bottom-2 left-1/2 -translate-x-1/2 z-30 items-center gap-2 px-3.5 py-1 rounded-full bg-[#121214]/85 border border-zinc-800/90 font-mono text-[9px] text-zinc-400 tracking-widest uppercase pointer-events-none">
+        <span className="text-orange-400">◄</span>
+        <span>Hover to explore • Click to open</span>
+        <span className="text-orange-400">►</span>
+      </div>
     </div>
   );
 }
