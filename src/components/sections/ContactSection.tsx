@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import InstagramConnectCard from "@/components/ui/InstagramConnectCard";
+import AdaptiveText from "@/components/ui/AdaptiveText";
 import ContactFields from "./ContactFields";
 
 const BUDGET_OPTIONS = [
@@ -51,23 +52,26 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="px-6 md:px-12 lg:px-24 py-24 md:py-32 border-t border-border bg-bg">
-      <div className="max-w-3xl mx-auto space-y-8">
+    <section id="contact" className="px-5 md:px-12 lg:px-24 py-14 md:py-28 border-t border-border bg-bg">
+      <div className="max-w-3xl mx-auto space-y-6 md:space-y-8">
         <div>
-          <div className="inline-flex items-center gap-2 border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-mono text-amber-400 uppercase tracking-widest mb-3 rounded-md">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-            START A PROJECT - LET'S WORK TOGETHER
+          <div className="inline-flex items-center gap-2 border border-orange-500/40 bg-orange-500/10 px-3 py-1 text-xs font-mono text-orange-400 uppercase tracking-widest mb-3 rounded-md">
+            <span className="w-2 h-2 rounded-full bg-orange-400 animate-ping" />
+            <AdaptiveText mobile="START A PROJECT" desktop="START A PROJECT - LET'S WORK TOGETHER" />
           </div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black tracking-tight text-text-primary uppercase"
+            className="text-3xl md:text-5xl font-black tracking-tight text-text-primary uppercase"
           >
             Have a project in mind?
           </motion.h2>
-          <p className="font-mono text-sm text-zinc-300 mt-2">
-            * Direct response within 24 hours. Serving Indian & international clients.
+          <p className="font-mono text-xs md:text-sm text-zinc-300 mt-2">
+            <AdaptiveText
+              mobile="* 24h response."
+              desktop="* Direct response within 24 hours. Serving Indian & international clients."
+            />
           </p>
         </div>
 

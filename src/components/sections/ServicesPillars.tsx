@@ -10,11 +10,11 @@ export default function ServicesPillars() {
   return (
     <section
       id="services"
-      className="px-6 md:px-12 lg:px-24 py-16 md:py-24 border-t border-border bg-bg"
+      className="px-5 md:px-12 lg:px-24 py-12 md:py-24 border-t border-border bg-bg"
     >
-      <div className="max-w-6xl mx-auto space-y-8">
+      <div className="max-w-6xl mx-auto space-y-6 md:space-y-8">
         <div>
-          <span className="font-mono text-xs text-amber-400 uppercase tracking-widest">
+          <span className="font-mono text-xs text-orange-400 uppercase tracking-widest">
             // CORE CAPABILITIES
           </span>
           <h2 className="text-3xl md:text-4xl font-black tracking-tight text-text-primary uppercase mt-1">

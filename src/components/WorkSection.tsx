@@ -4,6 +4,7 @@ import { useState } from "react";
 import { portfolioItems, type PortfolioItem } from "@/config/portfolio";
 import WorkCard from "@/components/work/WorkCard";
 import WorkModal from "@/components/work/WorkModal";
+import AdaptiveText from "@/components/ui/AdaptiveText";
 import "@/components/work/work-deck.css";
 
 interface WorkSectionProps {
@@ -33,17 +34,23 @@ export default function WorkSection({ domainId }: WorkSectionProps) {
   };
 
   return (
-    <section id="archive" className="px-5 md:px-12 lg:px-16 py-16 md:py-24 border-t border-zinc-800/80 bg-[#0A0A0B]">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <section id="archive" className="px-5 md:px-12 lg:px-16 py-12 md:py-24 border-t border-zinc-800/80 bg-[#0A0A0B]">
+      <div className="max-w-7xl mx-auto space-y-5 md:space-y-6">
         <div className="space-y-2">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] text-orange-400 uppercase tracking-widest border border-orange-500/30 bg-[#121214] px-3 py-1 rounded-full">
-            ★ DANGER.LABS // FEATURED DECK // ACTIVE WORK [ 0{visible.length} CARDS ]
+            <AdaptiveText
+              mobile={`★ FEATURED DECK [ 0${visible.length} ]`}
+              desktop={`★ DANGER.LABS // FEATURED DECK // ACTIVE WORK [ 0${visible.length} CARDS ]`}
+            />
           </span>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white uppercase">
             FEATURED WORK
           </h2>
           <p className="font-mono text-[11px] text-zinc-500 uppercase tracking-widest">
-            [ HOVER TO EXPAND • SELECT A CARD TO DEPLOY CASE STUDY ]
+            <AdaptiveText
+              mobile="[ SWIPE DECK • TAP TO VIEW ]"
+              desktop="[ HOVER TO EXPAND • SELECT A CARD TO DEPLOY CASE STUDY ]"
+            />
           </p>
         </div>
 
