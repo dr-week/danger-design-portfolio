@@ -84,7 +84,7 @@
 | `src/components/ui/ThemeSwitcher.tsx` | 144 | OK |
 | `src/components/ui/TornDivider.tsx` | 26 | OK |
 | `src/components/ui/WeatherCanvas.tsx` | 150 | OK |
-| `src/components/ui/WelcomeShutter.tsx` | 75 | OK |
+| `src/components/ui/WelcomeShutter.tsx` | 67 | OK |
 | `src/components/ui/ZuariTelemetryHUD.tsx` | 44 | OK |
 | `src/components/work/work-deck.css` | 89 | OK |
 | `src/components/work/WorkArchiveGrid.tsx` | 98 | OK |

@@ -4,20 +4,12 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import BrandLogo3D from "@/components/ui/BrandLogo3D";
 
-const STORAGE_KEY = "danger_shutter_seen";
-
 export default function WelcomeShutter() {
   const [phase, setPhase] = useState<"closed" | "opening" | "done">("done");
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY) === "1") return;
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // Ignore storage restrictions
-    }
     setPhase("closed");
     const t1 = setTimeout(() => setPhase("opening"), 320);
     const t2 = setTimeout(() => setPhase("done"), 1250);
