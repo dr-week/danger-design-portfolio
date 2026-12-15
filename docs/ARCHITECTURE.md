@@ -89,7 +89,7 @@
 | `src/components/work/work-conveyor.css` | 82 | OK |
 | `src/components/work/WorkArchiveGrid.tsx` | 98 | OK |
 | `src/components/work/WorkCard.tsx` | 49 | OK |
-| `src/components/work/WorkConveyor.tsx` | 153 | OVER 150 |
+| `src/components/work/WorkConveyor.tsx` | 152 | OVER 150 |
 | `src/components/work/WorkModal.tsx` | 93 | OK |
 | `src/components/WorkSection.tsx` | 77 | OK |
 | `src/config/flags.ts` | 5 | OK |

@@ -35,26 +35,8 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || ring.length === 0) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let rafId = 0;
-    let visible = true;
-    const obs = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.05 });
-    obs.observe(stage);
-
-    const tick = () => {
-      rafId = requestAnimationFrame(tick);
-      if (!visible) return;
-
-      const target = hoveredRef.current !== null ? 0 : targetVelRef.current;
-      velocityRef.current += (target - velocityRef.current) * 0.08;
-      if (!dragRef.current.active) {
-        scrollPosRef.current += velocityRef.current;
-        if (window.matchMedia("(pointer: coarse)").matches) {
-          targetVelRef.current *= 0.94;
-        }
-      }
-
+    const layoutCards = () => {
       ring.forEach((_, idx) => {
         const el = cardRefs.current[idx];
         if (!el) return;
@@ -69,11 +51,28 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
       });
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(rafId);
-      obs.disconnect();
+    layoutCards();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let rafId = 0;
+    let visible = true;
+    const obs = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.05 });
+    obs.observe(stage);
+
+    const tick = () => {
+      rafId = requestAnimationFrame(tick);
+      if (!visible) return;
+      const target = hoveredRef.current !== null ? 0 : targetVelRef.current;
+      velocityRef.current += (target - velocityRef.current) * 0.08;
+      if (!dragRef.current.active) {
+        scrollPosRef.current += velocityRef.current;
+        if (window.matchMedia("(pointer: coarse)").matches) targetVelRef.current *= 0.94;
+      }
+      layoutCards();
     };
+
+    rafId = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(rafId); obs.disconnect(); };
   }, [ring.length, totalTrack]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
