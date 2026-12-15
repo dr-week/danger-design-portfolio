@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { CARD_POOL, type CardPoolItem } from "@/data/cardPool";
-import { dealInitialHand, popRandomCard } from "@/utils/cardDealer";
-import WorkDeck from "@/components/work/WorkDeck";
+import { dealInitialHand } from "@/utils/cardDealer";
+import WorkConveyor from "@/components/work/WorkConveyor";
 import AdaptiveText from "@/components/ui/AdaptiveText";
 import { playClickSound } from "@/utils/audio";
-import "@/components/work/work-deck.css";
 
 interface WorkSectionProps {
   domainId?: "spatial" | "culture" | "systems";
@@ -16,24 +15,16 @@ const FILTERS = ["ALL", "BRANDING", "CAMPAIGNS", "PRINT", "AI AUTOMATION"] as co
 
 export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
   const [activeCategory, setActiveCategory] = useState<(typeof FILTERS)[number]>("ALL");
-  const pool =
-    activeCategory === "ALL"
-      ? CARD_POOL
-      : CARD_POOL.filter((item) => item.category === activeCategory);
-
-  const [hand, setHand] = useState<CardPoolItem[]>(() => CARD_POOL.slice(0, 4));
+  const [shuffled, setShuffled] = useState<CardPoolItem[]>(CARD_POOL);
 
   useEffect(() => {
-    setHand(dealInitialHand(pool, 4));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeCategory]);
+    setShuffled(dealInitialHand(CARD_POOL, CARD_POOL.length));
+  }, []);
 
-  const handlePop = useCallback(
-    (direction: "left" | "right") => {
-      setHand((prev) => popRandomCard(prev, pool, direction));
-    },
-    [pool]
-  );
+  const pool =
+    activeCategory === "ALL"
+      ? shuffled
+      : shuffled.filter((item) => item.category === activeCategory);
 
   return (
     <section
@@ -53,8 +44,8 @@ export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
           </h2>
           <p className="font-mono text-[11px] text-zinc-400 tracking-wide">
             <AdaptiveText
-              mobile="Tap arrows to deal. Tap any card to view all work."
-              desktop="Hover outer cards to deal new work. Click any card to open the full archive."
+              mobile="Drag to spin. Tap any card to open the full archive."
+              desktop="Move cursor toward edges to spin the wheel. Click any card to view all work."
             />
           </p>
         </div>
@@ -79,7 +70,7 @@ export default function WorkSection({ domainId: _domainId }: WorkSectionProps) {
           ))}
         </div>
 
-        <WorkDeck hand={hand} canDeal={pool.length > hand.length} onPop={handlePop} />
+        <WorkConveyor items={pool} />
       </div>
     </section>
   );

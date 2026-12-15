@@ -86,12 +86,12 @@
 | `src/components/ui/WeatherCanvas.tsx` | 150 | OK |
 | `src/components/ui/WelcomeShutter.tsx` | 67 | OK |
 | `src/components/ui/ZuariTelemetryHUD.tsx` | 44 | OK |
-| `src/components/work/work-deck.css` | 89 | OK |
+| `src/components/work/work-conveyor.css` | 50 | OK |
 | `src/components/work/WorkArchiveGrid.tsx` | 98 | OK |
-| `src/components/work/WorkCard.tsx` | 76 | OK |
-| `src/components/work/WorkDeck.tsx` | 97 | OK |
+| `src/components/work/WorkCard.tsx` | 49 | OK |
+| `src/components/work/WorkConveyor.tsx` | 131 | OK |
 | `src/components/work/WorkModal.tsx` | 93 | OK |
-| `src/components/WorkSection.tsx` | 86 | OK |
+| `src/components/WorkSection.tsx` | 77 | OK |
 | `src/config/flags.ts` | 5 | OK |
 | `src/config/liveSites.ts` | 38 | OK |
 | `src/config/portfolio.ts` | 6 | OK |
@@ -116,10 +116,11 @@
 | `src/utils/audio.ts` | 119 | OK |
 | `src/utils/cardDealer.ts` | 29 | OK |
 | `src/utils/cn.ts` | 6 | OK |
+| `src/utils/conveyorMath.ts` | 45 | OK |
 | `src/utils/deckUtils.ts` | 32 | OK |
 | `src/utils/mdx.ts` | 58 | OK |
 | `src/utils/path.ts` | 8 | OK |
 | `src/utils/shuffleReels.ts` | 23 | OK |
 | `tests/unit.test.mjs` | 53 | OK |
 
-**Total tracked files:** 115 | **Violations:** 5
+**Total tracked files:** 116 | **Violations:** 5
