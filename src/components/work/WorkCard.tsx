@@ -1,8 +1,10 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { PortfolioItem } from "@/config/portfolio";
+import { playCardSelectSound } from "@/utils/audio";
 
 interface WorkCardProps {
   item: PortfolioItem;
@@ -10,7 +12,6 @@ interface WorkCardProps {
   total: number;
   activeIndex: number | null;
   onHover: (idx: number | null) => void;
-  onSelect: (item: PortfolioItem) => void;
 }
 
 export default function WorkCard({
@@ -19,7 +20,6 @@ export default function WorkCard({
   total,
   activeIndex,
   onHover,
-  onSelect,
 }: WorkCardProps) {
   const isActive = activeIndex === index;
   const mid = (total - 1) / 2;
@@ -32,10 +32,11 @@ export default function WorkCard({
   }
 
   return (
-    <article
+    <Link
+      href="/work"
       onMouseEnter={() => onHover(index)}
       onMouseLeave={() => onHover(null)}
-      onClick={() => onSelect(item)}
+      onClick={() => playCardSelectSound()}
       style={
         {
           "--fan-rot": fanRot,
@@ -70,6 +71,6 @@ export default function WorkCard({
           </div>
         )}
       </div>
-    </article>
+    </Link>
   );
 }

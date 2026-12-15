@@ -11,6 +11,8 @@
 - Added `public/qr-danger-labs.svg` and `InstagramConnectCard.tsx` (`@danger.labs` QR + Follow + `7559121720`).
 - Extracted `public/logo.png` (transparent background) and wired into `Navbar.tsx`.
 - Extracted Dishant Naik's CV PDF into `src/config/profile.ts` and `src/config/socials.ts`.
+- Upgraded Hero 3D Phone Mockup with persistent `YT.Player`, random initial/auto-advance reels, and 3-slot scroll-fade reel dock.
+- Upgraded Featured Work to a shuffled circular 4-card fan (`WorkDeck.tsx`) with normalized category filters (`deckUtils.ts`) and dedicated `/work` archive page (`WorkArchiveGrid.tsx`).
 
 ## In-Progress / Next Step
-- **Next Step:** Refactor `src/config/portfolio.ts` (262 LOC) into `src/config/projects.ts` + `src/config/portfolio.ts` (≤ 150 LOC each).
+- **Status:** Clean & deployed on `main`; all source files strictly `<= 150` LOC.
