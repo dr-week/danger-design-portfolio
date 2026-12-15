@@ -18,7 +18,12 @@ export default function WorkDeck({ hand, canDeal, onPop }: WorkDeckProps) {
 
   const handleCardHover = (idx: number | null) => {
     setActiveIndex(idx);
-    if (idx === null || !canDeal || typeof window === "undefined" || window.innerWidth < 768) {
+    if (
+      idx === null ||
+      !canDeal ||
+      typeof window === "undefined" ||
+      !window.matchMedia("(pointer: fine)").matches
+    ) {
       return;
     }
     const isLeftEdge = idx === 0;
@@ -65,12 +70,12 @@ export default function WorkDeck({ hand, canDeal, onPop }: WorkDeckProps) {
       </div>
 
       {canDeal && (
-        <div className="flex items-center justify-center gap-3 md:hidden pt-1">
+        <div className="flex items-center justify-center gap-3 pt-1">
           <button
             type="button"
             onClick={() => { playSwipeHum(); onPop("left"); }}
             aria-label="Deal random card left"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#121214] border border-zinc-800 hover:border-orange-500 text-zinc-200"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#121214] border border-zinc-800 hover:border-orange-500 text-zinc-200 transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -78,7 +83,7 @@ export default function WorkDeck({ hand, canDeal, onPop }: WorkDeckProps) {
             type="button"
             onClick={() => { playSwipeHum(); onPop("right"); }}
             aria-label="Deal random card right"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#121214] border border-zinc-800 hover:border-orange-500 text-zinc-200"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#121214] border border-zinc-800 hover:border-orange-500 text-zinc-200 transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

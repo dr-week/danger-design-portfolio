@@ -104,9 +104,15 @@ export default function PhoneMockup({ playlist = REEL_VIDEOS, activeIndex, onSel
     chassisRef.current?.style.setProperty("--rx", "5deg");
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); goPrev(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); goNext(); }
+    else if (e.key.toLowerCase() === "m") toggleMute();
+  };
+
   return (
     <div ref={containerRef} className="relative flex flex-col md:flex-row items-center justify-center gap-4 select-none">
-      <div className="iphone-stage relative" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+      <div tabIndex={0} onKeyDown={handleKeyDown} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} className="iphone-stage relative focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 rounded-[2.2rem]">
         <div
           className="hidden md:block pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[78%] h-7 rounded-full bg-black/85 blur-xl"
           aria-hidden="true"

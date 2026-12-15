@@ -7,7 +7,7 @@
 
 .work-card {
   position: relative;
-  width: 245px;
+  width: clamp(195px, 21vw, 250px);
   aspect-ratio: 4 / 5;
   flex-shrink: 0;
   border-radius: 0.9rem;
@@ -26,6 +26,12 @@
 
 .work-card + .work-card {
   margin-left: -28px;
+}
+
+@media (max-width: 1023px) and (min-width: 769px) {
+  .work-card + .work-card {
+    margin-left: -42px;
+  }
 }
 
 .work-card.is-active {
@@ -51,7 +57,7 @@
     display: none;
   }
   .work-card {
-    width: 230px;
+    width: clamp(215px, 66vw, 260px);
     scroll-snap-align: center;
     transform: none;
     filter: brightness(1);
