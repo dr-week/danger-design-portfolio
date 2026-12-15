@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- **chore(docs):** Added `scripts/sync-docs.mjs` (`npm run sync-docs`) to auto-generate `docs/ARCHITECTURE.md` module registry, enforce the 150-LOC cap, and append `CHANGELOG.md` entries.
 - **feat(work,mobile):** Added 4 December 2026 Google Drive portfolio images (`public/portfolio/dec-01..04.webp`, `< 65KB` each) to `CARD_POOL` (`cardPool.ts`) and implemented touch-screen horizontal parallax scroll (`--parallax-x` in `WorkDeck.tsx` + `work-deck.css`).
 - **fix(mobile,hero):** Removed excess top whitespace on mobile in `Hero3D.tsx` (`pt-14`, `items-start lg:items-center`, `pt-2 pb-5`) and kept logo emblem + studio pill inline in `HeroLeft.tsx`.
 - **feat(mobile,ux):** Added dismissible `MobileDesktopNotice.tsx` (mounted in `layout.tsx`) informing mobile visitors to open on desktop for the full 3D experience, with `sessionStorage` persistence and `44x44px` dismiss button.

@@ -9,7 +9,8 @@
     "lint": "next lint",
     "test": "node --test tests/unit.test.mjs",
     "sync-videos": "node scripts/sync-videos.js",
-    "sync-assets": "node scripts/sync-assets.js"
+    "sync-assets": "node scripts/sync-assets.js",
+    "sync-docs": "node scripts/sync-docs.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
