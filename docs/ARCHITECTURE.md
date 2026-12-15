@@ -11,7 +11,7 @@
 | `src/app/error.tsx` | 30 | OK |
 | `src/app/globals.css` | 132 | OK |
 | `src/app/lab/page.tsx` | 77 | OK |
-| `src/app/layout.tsx` | 51 | OK |
+| `src/app/layout.tsx` | 53 | OK |
 | `src/app/loading.tsx` | 11 | OK |
 | `src/app/news/[slug]/page.tsx` | 85 | OK |
 | `src/app/news/page.tsx` | 71 | OK |
@@ -72,7 +72,7 @@
 | `src/components/ui/OrbitalBadge.tsx` | 34 | OK |
 | `src/components/ui/ParallaxLayer.tsx` | 26 | OK |
 | `src/components/ui/phone-mockup.css` | 101 | OK |
-| `src/components/ui/PhoneControls.tsx` | 56 | OK |
+| `src/components/ui/PhoneControls.tsx` | 63 | OK |
 | `src/components/ui/PhoneMockup.tsx` | 150 | OK |
 | `src/components/ui/PhoneScreen.tsx` | 90 | OK |
 | `src/components/ui/PhysicalCard.tsx` | 32 | OK |

@@ -33,7 +33,9 @@ export default function RootLayout({
       <head>
         <meta name="theme-color" content="#0A0A0B" />
         <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+        <link rel="preconnect" href="https://www.youtube.com" />
         <link rel="preconnect" href="https://i.ytimg.com" />
+        <link rel="preconnect" href="https://googlevideo.com" />
       </head>
       <body
         className={`${spaceGrotesk.variable} ${caveat.variable} font-sans antialiased w-full overflow-x-hidden overscroll-y-contain min-h-screen`}

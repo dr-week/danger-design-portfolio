@@ -30,14 +30,21 @@ export default function PhoneControls({
         <ChevronUp className="w-5 h-5" />
       </button>
 
-      <button
-        type="button"
-        onClick={onToggleMute}
-        aria-label={isMuted ? "Unmute video" : "Mute video"}
-        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-orange-500/50 hover:border-orange-400 text-orange-400 transition-colors"
-      >
-        {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-      </button>
+      <div className="relative flex items-center">
+        <button
+          type="button"
+          onClick={onToggleMute}
+          aria-label={isMuted ? "Unmute video" : "Mute video"}
+          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-surface/90 border border-orange-500/50 hover:border-orange-400 text-orange-400 transition-colors"
+        >
+          {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+        </button>
+        {isMuted && (
+          <span className="hidden md:inline-block absolute left-full ml-2.5 whitespace-nowrap font-mono text-[10px] text-orange-300 bg-[#121214]/90 border border-orange-500/30 px-2 py-0.5 rounded-full pointer-events-none animate-[pulse_2.2s_ease-in-out_infinite]">
+            Make some noise
+          </span>
+        )}
+      </div>
 
       <button
         type="button"
