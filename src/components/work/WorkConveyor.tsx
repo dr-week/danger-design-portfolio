@@ -53,11 +53,15 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
-    const tick = () => {
+    let lastTime = performance.now();
+    const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
-      if (document.hidden) return;
-      velocityRef.current += (targetVelRef.current - velocityRef.current) * 0.08;
-      if (!dragRef.current.active) scrollPosRef.current -= velocityRef.current;
+      if (document.hidden) { lastTime = now; return; }
+      const dt = Math.min((now - lastTime) / 16.667, 2.5);
+      lastTime = now;
+      const lerp = 1 - Math.pow(1 - 0.055, dt);
+      velocityRef.current += (targetVelRef.current - velocityRef.current) * lerp;
+      if (!dragRef.current.active) scrollPosRef.current -= velocityRef.current * dt;
       layoutCards();
     };
 
@@ -87,7 +91,7 @@ export default function WorkConveyor({ items }: WorkConveyorProps) {
 
   const stepBy = (dir: -1 | 1) => {
     playClickSound();
-    scrollPosRef.current -= dir * CARD_SPACING;
+    velocityRef.current = dir * 18;
   };
 
   return (
