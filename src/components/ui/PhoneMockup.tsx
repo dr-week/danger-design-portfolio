@@ -17,14 +17,10 @@ interface PhoneMockupProps {
 export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupProps) {
   const [internalIndex, setInternalIndex] = useState(0);
   const index = activeIndex ?? internalIndex;
-  const setIndex = useCallback(
-    (updater: number | ((prev: number) => number)) => {
-      const next = typeof updater === "function" ? updater(index) : updater;
-      if (onSelectIndex) onSelectIndex(next);
-      else setInternalIndex(next);
-    },
-    [index, onSelectIndex]
-  );
+  const setIndex = useCallback((updater: number | ((prev: number) => number)) => {
+    const next = typeof updater === "function" ? updater(index) : updater;
+    onSelectIndex ? onSelectIndex(next) : setInternalIndex(next);
+  }, [index, onSelectIndex]);
   const [isMuted, setIsMuted] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -32,14 +28,10 @@ export default function PhoneMockup({ activeIndex, onSelectIndex }: PhoneMockupP
   const videoRef = useRef<HTMLVideoElement>(null);
   const touchStartY = useRef<number | null>(null);
   const chassisRef = useRef<HTMLDivElement>(null);
-
   const current = REEL_VIDEOS[index];
 
   const postYT = useCallback((func: string, args: unknown[] = []) => {
-    iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: "command", func, args }),
-      "*"
-    );
+    iframeRef.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
   }, []);
 
   const goPrev = useCallback(() => {
