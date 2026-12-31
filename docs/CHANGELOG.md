@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-31
+- **fix(deployment):** Use the Next.js deployment base path for public image and QR asset paths. Vercel root-domain builds use an empty base path; GitHub Pages retains its existing project path. Added regression coverage for both deployment targets.
+
 ## 2026-12-15
 - **perf,feat(work):** Added delta-time (`dt`) normalized `requestAnimationFrame` loop and smooth velocity impulse on arrow clicks in `WorkConveyor.tsx` for silky 60/90/120Hz motion.
 - **fix(work):** Fixed horizontal swipe/drag direction (`scrollPosRef.current -= dx`), added drag-click suppression, and added horizontal trackpad `onWheel` support in `WorkConveyor.tsx`.
